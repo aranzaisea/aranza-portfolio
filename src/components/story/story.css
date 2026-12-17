@@ -232,3 +232,4 @@ html[data-depth=skim] .story .detail { display: none !important; }
   .storynav .trow { grid-template-columns: minmax(0, 1fr); gap: 0; } .storynav .trow > span { margin-bottom: -2px; }
 }
 @media (max-width: 760px) { .storynav .frow { gap: 6px; } .storynav .dots i { width: 11px; height: 11px; } .storynav .dots.crowd { grid-template-columns: repeat(10, 11px); } .storynav .dots { gap: 3px; } }
+@media (max-width: 760px) { .storynav .prow .dots i { width: 10px; height: 10px; } }
