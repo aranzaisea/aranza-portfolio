@@ -102,11 +102,6 @@
       </ul>
     </div>
   </div>
-  <div class="detail">
-    <h3>The rule that made the strategy concrete</h3>
-    <p class="rule"><b>85%</b><span>Below 85% confidence, the AI stops and a person decides. For money, the bar is 95%.</span></p>
-    <p>We agreed on 85% with stakeholders and developers. Set higher, the AI lost too much autonomy on low-risk work. Set lower, adjusters didn’t trust it.</p>
-  </div>
 </section>
 
 <section class="beat" id="testing" data-nav="Testing">
@@ -125,8 +120,46 @@
   </div>
 </section>
 
+<section class="beat" id="ai" data-nav="How the AI works">
+  <p class="kick mono">06 · How the AI works</p>
+  <h2>The AI prepares. A person decides.</h2>
+  <p class="detail">I didn’t choose or train the model. I designed how it behaves with people: what it does alone, when it stops, and how anyone can check or correct it.</p>
+  <h3 class="detail">Who acts at each step</h3>
+  <ol class="aiflow detail">
+    <li class="ai"><span class="who">AI</span><b>Reads the documents</b><span>Police report, photos and estimate</span></li>
+    <li class="ai"><span class="who">AI</span><b>Drafts the claim</b><span>Each field with its source and confidence</span></li>
+    <li class="hu"><span class="who">Person</span><b>Resolves the doubts</b><span>Anything below the threshold goes to the adjuster</span></li>
+    <li class="ai"><span class="who">AI</span><b>Plans the next steps</b><span>Blockers, follow-ups and evidence</span></li>
+    <li class="hu"><span class="who">Person</span><b>Signs off</b><span>The supervisor approves, with everything logged</span></li>
+  </ol>
+  <div class="detail">
+    <h3>When it stops</h3>
+    <p class="rule"><b>85%</b><span>Below 85% confidence, the AI stops and a person decides. For money, the bar is 95%.</span></p>
+    <p>We agreed on 85% with stakeholders and developers. Set higher, the AI lost too much autonomy on low-risk work. Set lower, adjusters didn’t trust it.</p>
+  </div>
+  <h3>How much it can do alone</h3>
+  <ol class="levels">
+    <li><b>Suggest only</b><span>The AI recommends. A person does every step.</span></li>
+    <li class="on"><b>Draft for approval</b><span>The AI prepares each action. Nothing runs until a person approves it.</span><em>How it launched</em></li>
+    <li><b>Auto within guardrails</b><span>The AI runs low-risk actions at 85% or higher. A person can undo them.</span></li>
+    <li class="off"><b>Straight-through</b><span>Eligible claims close without review.</span><em>Locked by policy</em></li>
+  </ol>
+  <p class="never"><b>Always a person, at every level:</b> approving or denying a claim, releasing a payment, and signing off on amounts over the limit.</p>
+  <figure class="detail">
+    <div class="shot"><img src="{{settings}}" alt="AI Copilot Settings with four autonomy levels; Draft for approval is selected and Straight-through processing is locked by policy." width="1440" height="650" loading="lazy"></div>
+    <figcaption>Autonomy is a setting the client can raise or lower, so trust can grow without redesigning the product.</figcaption>
+  </figure>
+  <h3 class="detail">How people keep it in check</h3>
+  <div class="shifts detail">
+    <div><b>It shows its work</b><span>Every field carries its source and its confidence. <span class="tag ship">Shipped</span></span></div>
+    <div><b>Every change leaves a reason</b><span>The log separates what the AI did from what a person changed, and why. <span class="tag ship">Shipped</span></span></div>
+    <div><b>It has a plan for failure</b><span>If sources disagree, a person picks. If the copilot is down, work continues by hand. <span class="tag ext">✦ Extension</span></span></div>
+  </div>
+  <p class="foot detail">✦ Extension: designed in 2026, after the project, and not yet tested with users.</p>
+</section>
+
 <section class="beat" id="solution" data-nav="Solution">
-  <p class="kick mono">06 · The solution</p>
+  <p class="kick mono">07 · The solution</p>
   <h2>Three moments, each one answering a finding.</h2>
   <div class="gallery">
     <figure>
@@ -152,7 +185,7 @@
 </section>
 
 <section class="beat" id="before-after" data-nav="Before and after">
-  <p class="kick mono">07 · Before and after</p>
+  <p class="kick mono">08 · Before and after</p>
   <h2>From “how many claims do I have?” to “what do I do now, and why?”</h2>
   <div class="pair detail">
     <figure>
@@ -175,7 +208,7 @@
 </section>
 
 <section class="beat" id="results" data-nav="Results">
-  <p class="kick mono">08 · Results</p>
+  <p class="kick mono">09 · Results</p>
   <h2>Claims closed faster, and the old tool was retired.</h2>
   <div class="chart" role="img" aria-label="Claim resolution time, indexed. Before: 100. After: 62, a 38 percent reduction.">
     <p class="mono">Claim resolution time · before = 100</p>
@@ -194,7 +227,7 @@
 </section>
 
 <section class="beat" id="learnings" data-nav="Learnings">
-  <p class="kick mono">09 · What I learned</p>
+  <p class="kick mono">10 · What I learned</p>
   <h2>In an AI product, the research decides what the AI shouldn’t do.</h2>
   <div class="shifts two detail">
     <div><b>I’d pilot with one team first</b><span>A baseline before launch would show how much of the change came from the design.</span></div>

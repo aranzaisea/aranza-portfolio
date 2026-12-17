@@ -102,11 +102,6 @@
       </ul>
     </div>
   </div>
-  <div class="detail">
-    <h3>La regla que bajó la estrategia a tierra</h3>
-    <p class="rule"><b>85%</b><span>Con menos de 85% de confianza, la IA se detiene y decide una persona. Para montos, el umbral es 95%.</span></p>
-    <p>Acordamos el 85% con stakeholders y desarrolladores. Más alto, la IA perdía demasiada autonomía en tareas de bajo riesgo. Más bajo, los ajustadores no confiaban.</p>
-  </div>
 </section>
 
 <section class="beat" id="testing" data-nav="Testeo">
@@ -125,8 +120,46 @@
   </div>
 </section>
 
+<section class="beat" id="ai" data-nav="Cómo funciona la IA">
+  <p class="kick mono">06 · Cómo funciona la IA</p>
+  <h2>La IA prepara. Una persona decide.</h2>
+  <p class="detail">No elegí ni entrené el modelo. Diseñé cómo se comporta con las personas: qué hace sola, cuándo se detiene y cómo se la puede revisar o corregir.</p>
+  <h3 class="detail">Quién actúa en cada paso</h3>
+  <ol class="aiflow detail">
+    <li class="ai"><span class="who">IA</span><b>Lee los documentos</b><span>Denuncia policial, fotos y presupuesto</span></li>
+    <li class="ai"><span class="who">IA</span><b>Arma el borrador</b><span>Cada campo con su fuente y su confianza</span></li>
+    <li class="hu"><span class="who">Persona</span><b>Resuelve las dudas</b><span>Lo que no llega al umbral pasa al ajustador</span></li>
+    <li class="ai"><span class="who">IA</span><b>Planifica los pasos</b><span>Bloqueos, seguimientos y evidencia</span></li>
+    <li class="hu"><span class="who">Persona</span><b>Aprueba</b><span>El supervisor firma y todo queda registrado</span></li>
+  </ol>
+  <div class="detail">
+    <h3>Cuándo se detiene</h3>
+    <p class="rule"><b>85%</b><span>Con menos de 85% de confianza, la IA se detiene y decide una persona. Para montos, el umbral es 95%.</span></p>
+    <p>Acordamos el 85% con stakeholders y desarrolladores. Más alto, la IA perdía demasiada autonomía en tareas de bajo riesgo. Más bajo, los ajustadores no confiaban.</p>
+  </div>
+  <h3>Cuánto puede hacer sola</h3>
+  <ol class="levels">
+    <li><b>Solo sugerir</b><span>La IA recomienda. Una persona hace cada paso.</span></li>
+    <li class="on"><b>Borrador para aprobación</b><span>La IA prepara cada acción. Nada corre hasta que una persona aprueba.</span><em>Así se lanzó</em></li>
+    <li><b>Automático con límites</b><span>La IA ejecuta acciones de bajo riesgo con 85% o más. Una persona puede deshacerlas.</span></li>
+    <li class="off"><b>Procesamiento directo</b><span>Los reclamos elegibles se cierran sin revisión.</span><em>Bloqueado por política</em></li>
+  </ol>
+  <p class="never"><b>Siempre una persona, en todos los niveles:</b> aprobar o rechazar un reclamo, liberar un pago y autorizar montos que superan el límite.</p>
+  <figure class="detail">
+    <div class="shot"><img src="{{settings}}" alt="Configuración del copiloto con cuatro niveles de autonomía; está elegido Borrador para aprobación y el procesamiento directo está bloqueado." width="1440" height="650" loading="lazy"></div>
+    <figcaption>La autonomía es un ajuste que el cliente puede subir o bajar, así la confianza crece sin rediseñar el producto.</figcaption>
+  </figure>
+  <h3 class="detail">Cómo la controlan las personas</h3>
+  <div class="shifts detail">
+    <div><b>Muestra su trabajo</b><span>Cada campo lleva su fuente y su confianza. <span class="tag ship">Lanzado</span></span></div>
+    <div><b>Cada cambio deja un motivo</b><span>El registro separa lo que hizo la IA de lo que cambió una persona, y por qué. <span class="tag ship">Lanzado</span></span></div>
+    <div><b>Tiene un plan para fallar</b><span>Si las fuentes no coinciden, elige una persona. Si el copiloto se cae, se sigue a mano. <span class="tag ext">✦ Extensión</span></span></div>
+  </div>
+  <p class="foot detail">✦ Extensión: diseñado en 2026, después del proyecto, y todavía sin probar con usuarios.</p>
+</section>
+
 <section class="beat" id="solution" data-nav="Solución">
-  <p class="kick mono">06 · La solución</p>
+  <p class="kick mono">07 · La solución</p>
   <h2>Tres momentos, cada uno responde a un hallazgo.</h2>
   <div class="gallery">
     <figure>
@@ -152,7 +185,7 @@
 </section>
 
 <section class="beat" id="before-after" data-nav="Antes y después">
-  <p class="kick mono">07 · Antes y después</p>
+  <p class="kick mono">08 · Antes y después</p>
   <h2>De “¿cuántos reclamos tengo?” a “¿qué hago ahora y por qué?”</h2>
   <div class="pair detail">
     <figure>
@@ -175,7 +208,7 @@
 </section>
 
 <section class="beat" id="results" data-nav="Resultados">
-  <p class="kick mono">08 · Resultados</p>
+  <p class="kick mono">09 · Resultados</p>
   <h2>Los reclamos se cerraron más rápido y la herramienta anterior se retiró.</h2>
   <div class="chart" role="img" aria-label="Tiempo de resolución, indexado. Antes: 100. Después: 62, una reducción del 38 por ciento.">
     <p class="mono">Tiempo de resolución · antes = 100</p>
@@ -194,7 +227,7 @@
 </section>
 
 <section class="beat" id="learnings" data-nav="Aprendizajes">
-  <p class="kick mono">09 · Qué aprendí</p>
+  <p class="kick mono">10 · Qué aprendí</p>
   <h2>En un producto con IA, el research define lo que la IA no debe hacer.</h2>
   <div class="shifts two detail">
     <div><b>Primero haría un piloto con un equipo</b><span>Una línea de base antes del lanzamiento mostraría cuánto del cambio vino del diseño.</span></div>
