@@ -1,0 +1,212 @@
+<header class="case" id="overview" data-nav="Resumen">
+  <span class="mono">{{no}} · ClaimPro · Copiloto de IA para reclamos · Lanzado</span>
+  <h1>Un copiloto de IA que les devuelve a las personas las <em>decisiones difíciles</em>.</h1>
+  <p class="lede">Un ajustador de seguros podía perder horas, incluso días, averiguando por qué un reclamo estaba trabado. Esta es la historia de cómo 20 entrevistas llevaron a un producto que adoptaron, y de cómo el research definió qué podía hacer la IA.</p>
+  <div class="stats">
+    <div class="stat"><b>−38%</b><span>tiempo de resolución*</span></div>
+    <div class="stat"><b>90%+</b><span>adopción en 2 meses*</span></div>
+    <div class="stat"><b>20</b><span>entrevistas detrás</span></div>
+  </div>
+  <p class="foot">* Dato informado por el cliente después del lanzamiento. Mirá <a href="#results">cómo se midió</a>.</p>
+  <dl class="meta detail">
+    <div><dt class="mono">Rol</dt><dd>Senior Product Designer. A cargo de research, flujos, comportamiento de la IA, prototipos y handoff.</dd></div>
+    <div><dt class="mono">Equipo</dt><dd>PM, BA, 4 devs, QA, 2 diseñadores visuales y stakeholders del cliente.</dd></div>
+    <div><dt class="mono">Duración</dt><dd>Unos 6 meses, 2024–25, en Perficient.</dd></div>
+    <div><dt class="mono">Contexto</dt><dd>Reclamos de autos para un administrador de EE. UU., presentado como Harborline Insurance.</dd></div>
+  </dl>
+</header>
+
+<section class="beat" id="problem" data-nav="El problema">
+  <p class="kick mono">01 · El problema</p>
+  <h2>Los reclamos quedaban semanas parados y nadie podía ver por qué.</h2>
+  <p class="detail">Los ajustadores trabajaban en una herramienta que guardaba reclamos, pero no ayudaba a moverlos. Planificaban el día a mano, copiaban datos de PDFs y perseguían documentos por mail y teléfono. Cuando la aseguradora devolvía un reclamo, muchas veces no decía por qué, y todo volvía a empezar.</p>
+  <ol class="loop detail" aria-label="El proceso de reclamos antes de ClaimPro">
+    <li><b>Asignar</b><span>Un supervisor abre el caso</span></li>
+    <li class="hot"><b>Planificar</b><span>Nada indica qué es urgente</span></li>
+    <li class="hot"><b>Revisar</b><span>Aplica solo el 10–15% de los campos</span></li>
+    <li class="hot"><b>Perseguir</b><span>Tiempo muerto esperando respuestas</span></li>
+    <li><b>Enviar</b><span>La aseguradora evalúa</span></li>
+    <li class="hot"><b>Devuelto</b><span>Horas o días para hallar la causa</span></li>
+    <li><b>Repetir</b><span>Cada devolución reinicia el circuito</span></li>
+  </ol>
+  <figure class="detail">
+    <div class="shot"><img src="{{before-form}}" alt="La pantalla original: un formulario largo con muchos campos vacíos y ninguna guía sobre lo que falta." width="1440" height="920" loading="lazy"></div>
+    <figcaption>La herramienta original, anonimizada. Un formulario largo para todo tipo de reclamo, sin nada que señalara lo que faltaba.</figcaption>
+  </figure>
+  <p class="detail"><strong>El cliente quería IA en este flujo.</strong> Antes de decidir qué tenía que hacer la IA, necesitaba saber dónde se iba realmente el tiempo.</p>
+</section>
+
+<section class="beat" id="research" data-nav="Research">
+  <p class="kick mono">02 · Research</p>
+  <h2>Una pregunta guio el research: ¿cómo se mueve de verdad un reclamo y dónde se traba?</h2>
+  <p class="detail">Hablé con los dos lados del trabajo. Los ajustadores llevan el reclamo en el día a día; los supervisores aprueban lo que supera el límite de la póliza. Hice las entrevistas en unas dos semanas y contrasté lo que me contaban con la propia herramienta.</p>
+  <div class="methods detail">
+    <div class="mgroup">
+      <span class="mono">Explorar el problema</span>
+      <div class="method"><b>20 entrevistas</b><span>Unos 15 ajustadores y 5 supervisores, usuarios diarios de la herramienta anterior.</span></div>
+      <div class="method"><b>Acompañamiento remoto</b><span>Los ajustadores compartían su pantalla por Zoom mientras trabajaban.</span></div>
+      <div class="method"><b>Benchmark y desk research</b><span>Otras plataformas de reclamos y cómo funciona la operación.</span></div>
+    </div>
+    <div class="mgroup">
+      <span class="mono">Evaluar un diseño</span>
+      <div class="method"><b>Evaluación heurística</b><span>La herramienta anterior, pantalla por pantalla, con las heurísticas de Nielsen.</span></div>
+      <div class="method"><b>Test de prototipo</b><span>10 ajustadores y 5 supervisores, con sus tareas más frecuentes.</span></div>
+    </div>
+  </div>
+  <div class="detail">
+    <h3>De las notas a las decisiones</h3>
+    <ol class="path">
+      <li><b>Mapa de afinidad</b><span>Agrupé lo que se repetía</span></li>
+      <li><b>Service blueprint</b><span>Mapeé el proceso tal como era</span></li>
+      <li><b>Impacto × esfuerzo</b><span>Ordené qué resolver primero</span></li>
+    </ol>
+  </div>
+  <p class="aside detail">Usé Claude para ordenar las notas anonimizadas y señalar patrones repetidos. Lo que dijeron los ajustadores definió cuáles eran reales.</p>
+</section>
+
+<section class="beat" id="findings" data-nav="Hallazgos">
+  <p class="kick mono">03 · Qué encontré</p>
+  <h2>Cinco patrones. Cuatro aparecieron en dos métodos distintos.</h2>
+  <p class="insight">El trabajo no era procesar reclamos. Era buscar qué los trababa.</p>
+  <div class="find detail" role="table" aria-label="Hallazgos del research y su evidencia">
+    <div class="frow fhead" role="row"><span role="columnheader">Patrón</span><span role="columnheader">Lo que escuché</span><span role="columnheader">Lo que vi en la herramienta</span></div>
+    <div class="frow" role="row"><b role="rowheader">Sin forma de priorizar</b><span role="cell" data-l="Escuché">¿Qué casos son críticos? ¿Cuáles están por cerrarse?</span><span role="cell" data-l="Vi">El dashboard no mostraba urgencia. Todo estaba en una sola lista.</span></div>
+    <div class="frow" role="row"><b role="rowheader">Alta carga cognitiva</b><span role="cell" data-l="Escuché">Encontrar el problema es buscar una aguja en un pajar.</span><span role="cell" data-l="Vi">Cada reclamo mostraba todos los formularios. Aplicaba solo el 10–15%.</span></div>
+    <div class="frow" role="row"><b role="rowheader">Sin trazabilidad</b><span role="cell" data-l="Escuché">Un caso devuelto no dice por qué.</span><span role="cell" data-l="Vi">El historial mostraba quién tocó el caso y cuándo, nunca por qué.</span></div>
+    <div class="frow" role="row"><b role="rowheader">Una estructura contra el proceso</b><span role="cell" data-l="Escuché">La herramienta no te guía para nada.</span><span role="cell" data-l="Vi">Los formularios seguían la lógica del sistema, no los pasos del ajustador.</span></div>
+    <div class="frow" role="row"><b role="rowheader">Un sistema fragmentado</b><span role="cell" data-l="Escuché">Del caso al mail, después una llamada, después buscar el contacto.</span><span role="cell" class="none" data-l="Vi">Solo en entrevistas</span></div>
+  </div>
+  <p class="foot detail">Las frases de las entrevistas están parafraseadas de comentarios que se repetían.</p>
+  <p class="detail"><strong>Las entrevistas también marcaron un límite.</strong> Los ajustadores querían visibilidad, guía y orden, y querían mantener el control. Una IA que completa mal un reclamo es peor que no tener IA, porque primero alguien tiene que encontrar el error.</p>
+</section>
+
+<section class="beat" id="strategy" data-nav="Estrategia">
+  <p class="kick mono">04 · Estrategia</p>
+  <h2>Definir el alcance por confianza, no por cantidad de funciones.</h2>
+  <p class="detail">El cliente quería una IA más compleja en la primera versión, como acciones masivas sobre muchos reclamos. El research apuntaba a otro lado y teníamos un contrato de seis meses. Ordené los hallazgos por impacto y esfuerzo, alineé al PM y al BA, y llevamos juntos al cliente un plan por fases.</p>
+  <div class="choice detail">
+    <div class="col kept">
+      <span class="mono">Fase 1 · Lanzada</span>
+      <ul>
+        <li><b>Una cola que explica su orden</b>Responde “¿qué atiendo primero?”</li>
+        <li><b>Confianza y fuente en cada campo</b>Responde “¿puedo confiar en lo que completó?”</li>
+        <li><b>Un umbral y niveles de autonomía</b>Responde “¿qué pasa cuando no está segura?”</li>
+        <li><b>Un registro de quién decidió y por qué</b>Responde “¿qué cambió en este reclamo?”</li>
+      </ul>
+    </div>
+    <div class="col later">
+      <span class="mono">Fase 2 · Diseñada y documentada</span>
+      <ul>
+        <li><b>Acciones masivas con IA</b>Un error de calibración se repetiría en muchos reclamos.</li>
+        <li><b>Detección de patrones en la cartera</b>Útil, con menos impacto en el día del ajustador.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="detail">
+    <h3>La regla que bajó la estrategia a tierra</h3>
+    <p class="rule"><b>85%</b><span>Con menos de 85% de confianza, la IA se detiene y decide una persona. Para montos, el umbral es 95%.</span></p>
+    <p>Acordamos el 85% con stakeholders y desarrolladores. Más alto, la IA perdía demasiada autonomía en tareas de bajo riesgo. Más bajo, los ajustadores no confiaban.</p>
+  </div>
+</section>
+
+<section class="beat" id="testing" data-nav="Testeo">
+  <p class="kick mono">05 · Testeo</p>
+  <h2>El test mostró que nuestro primer concepto era demasiado tímido.</h2>
+  <p class="detail">Probamos la segunda iteración con 10 ajustadores y 5 supervisores, con un guion y las tareas que más hacen. Las pantallas eran más claras, pero la IA solo hacía la información más fácil de leer. No ahorraba mucho tiempo, así que cambiamos el concepto.</p>
+  <figure class="detail">
+    <div class="shot"><img src="{{iteration2}}" alt="Iteración 2: un dashboard claro con casos críticos por resolver y reclamos activos en tablas." width="1440" height="920" loading="lazy"></div>
+    <figcaption>La versión que probamos: un mejor dashboard, pero todavía un lugar para consultar.</figcaption>
+  </figure>
+  <h3 class="detail">Qué cambió después del test</h3>
+  <div class="shifts detail">
+    <div><b>La IA encuentra el problema</b><span>Revisa cada caso y nombra qué lo traba, sin esperar a que le pregunten.</span></div>
+    <div><b>El día ya está ordenado</b><span>Los reclamos se ordenan por vencimiento, exposición y cercanía al cierre.</span></div>
+    <div><b>El control sigue disponible</b><span>Quien prefiere priorizar a mano puede hacerlo desde el Portafolio.</span></div>
+  </div>
+</section>
+
+<section class="beat" id="solution" data-nav="Solución">
+  <p class="kick mono">06 · La solución</p>
+  <h2>Tres momentos, cada uno responde a un hallazgo.</h2>
+  <div class="gallery">
+    <figure>
+      <p class="answers"><span class="mono">Hallazgo</span> Sin forma de priorizar</p>
+      <h3>La cola dice por dónde empezar y por qué</h3>
+      <div class="shot"><img src="{{ad2}}" alt="Workspace de ClaimPro: reclamos ordenados por prioridad, cada uno con sus bloqueos." width="1440" height="1319" loading="lazy"></div>
+      <figcaption>Cada tarjeta nombra sus bloqueos, la próxima acción y el esfuerzo que lleva. <span class="tag ship">Lanzado</span></figcaption>
+    </figure>
+    <figure class="detail">
+      <p class="answers"><span class="mono">Hallazgo</span> Alta carga cognitiva</p>
+      <h3>La IA lee los documentos y arma el borrador</h3>
+      <div class="shot"><img src="{{ad12}}" alt="Borrador armado por el copiloto a partir de los archivos, con la confianza de cada campo y un registro en vivo." width="1440" height="1024" loading="lazy"></div>
+      <figcaption>Cada campo muestra su confianza, así el ajustador revisa los dudosos y no todo. <span class="tag ship">Lanzado</span></figcaption>
+    </figure>
+    <figure class="detail">
+      <p class="answers"><span class="mono">Hallazgo</span> Las personas mantienen el control</p>
+      <h3>Cuando no está segura, muestra la evidencia y pregunta</h3>
+      <div class="shot"><img src="{{ad13}}" alt="Revisión de baja confianza: la lectura del odómetro junto a la foto y la póliza, con tres valores para elegir." width="1440" height="1024" loading="lazy"></div>
+      <figcaption>La fuente está al lado de la lectura, y la elección queda registrada con su motivo. <span class="tag ext">✦ Extensión</span></figcaption>
+    </figure>
+  </div>
+  <p class="foot detail">UI adaptada para proteger la confidencialidad del cliente. ✦ Extensión marca una pantalla que diseñé en 2026, después del proyecto, para mostrar un estado que el alcance original no cubría. No se probó con usuarios.</p>
+</section>
+
+<section class="beat" id="before-after" data-nav="Antes y después">
+  <p class="kick mono">07 · Antes y después</p>
+  <h2>De “¿cuántos reclamos tengo?” a “¿qué hago ahora y por qué?”</h2>
+  <div class="pair detail">
+    <figure>
+      <div class="shot"><img src="{{before-dashboard}}" alt="El dashboard original: tres contadores y una tabla simple de reclamos." width="1440" height="870" loading="lazy"></div>
+      <figcaption><strong>Antes.</strong> Contadores y una lista. Anonimizado.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="{{ad2}}" alt="El Workspace de ClaimPro con reclamos ordenados, motivos y bloqueos." width="1440" height="1319" loading="lazy"></div>
+      <figcaption><strong>Después.</strong> Prioridades, motivos y bloqueos.</figcaption>
+    </figure>
+  </div>
+  <div class="ba" role="table" aria-label="El trabajo antes y después de ClaimPro">
+    <div class="brow bhead" role="row"><span role="columnheader">El trabajo</span><span role="columnheader">Antes</span><span role="columnheader">Con ClaimPro</span></div>
+    <div class="brow" role="row"><b role="rowheader">Resolver un reclamo</b><span role="cell" data-l="Antes">Semanas</span><span role="cell" data-l="Con ClaimPro">Días, algunos en horas</span></div>
+    <div class="brow" role="row"><b role="rowheader">Encontrar qué lo traba</b><span role="cell" data-l="Antes">Horas, a veces días</span><span role="cell" data-l="Con ClaimPro">Bloqueos listados en el reclamo</span></div>
+    <div class="brow" role="row"><b role="rowheader">Planificar el día</b><span role="cell" data-l="Antes">Filtrar y ordenar a mano</span><span role="cell" data-l="Con ClaimPro">Una cola ordenada, con motivos</span></div>
+    <div class="brow" role="row"><b role="rowheader">Cargar un reclamo</b><span role="cell" data-l="Antes">Copiar PDFs a un formulario donde aplica el 10–15%</span><span role="cell" data-l="Con ClaimPro">Revisar un borrador con los campos de ese tipo de reclamo</span></div>
+    <div class="brow" role="row"><b role="rowheader">Entender un cambio</b><span role="cell" data-l="Antes">Quién y cuándo</span><span role="cell" data-l="Con ClaimPro">Quién, cuándo y por qué</span></div>
+  </div>
+</section>
+
+<section class="beat" id="results" data-nav="Resultados">
+  <p class="kick mono">08 · Resultados</p>
+  <h2>Los reclamos se cerraron más rápido y la herramienta anterior se retiró.</h2>
+  <div class="chart" role="img" aria-label="Tiempo de resolución, indexado. Antes: 100. Después: 62, una reducción del 38 por ciento.">
+    <p class="mono">Tiempo de resolución · antes = 100</p>
+    <div class="bar"><span>Antes</span><i style="width:100%"></i><b>100</b></div>
+    <div class="bar after"><span>Después</span><i style="width:62%"></i><b>62</b></div>
+  </div>
+  <div class="result">
+    <div><b>−38%</b><span>tiempo de resolución de reclamos</span><small>Reporte del cliente · 3 meses</small></div>
+    <div><b>90%+</b><span>adopción entre ~500 ajustadores. El resto seguía en capacitación.</span><small>Reporte del cliente · a 2 meses del lanzamiento</small></div>
+    <div><b>1</b><span>herramienta estándar. ClaimPro reemplazó a la anterior en toda la empresa.</span><small>Reporte del cliente</small></div>
+  </div>
+  <div class="limits detail">
+    <h3>Cómo leer estos números</h3>
+    <p>Mi trabajo terminó con el lanzamiento y el cliente compartió estos resultados después. ClaimPro salió para todos a la vez, sin piloto ni grupo de control, así que otros cambios pueden haber influido en la baja del tiempo de resolución.</p>
+  </div>
+</section>
+
+<section class="beat" id="learnings" data-nav="Aprendizajes">
+  <p class="kick mono">09 · Qué aprendí</p>
+  <h2>En un producto con IA, el research define lo que la IA no debe hacer.</h2>
+  <div class="shifts two detail">
+    <div><b>Primero haría un piloto con un equipo</b><span>Una línea de base antes del lanzamiento mostraría cuánto del cambio vino del diseño.</span></div>
+    <div><b>Mediría las correcciones desde el primer día</b><span>Cuánto corrigen a la IA los ajustadores, y por qué, muestra dónde puede crecer su autonomía.</span></div>
+  </div>
+</section>
+
+<footer class="next">
+  <div class="deep">
+    <span class="mono">¿Querés ver el proceso completo?</span>
+    <p>El mapa de afinidad, el service blueprint, la evaluación heurística, los estados de falla y las tensiones de diseño.</p>
+    <a class="btn-primary" href="/es/work/claimpro/deep/">Leer el caso completo <span aria-hidden="true">→</span></a>
+  </div>
+  {{next}}
+</footer>

@@ -1,0 +1,47 @@
+---
+// Section menu for a case: a small list on the left on wide screens, a scrollable bar under the header on small ones.
+interface Props { items: { id: string; label: string }[]; label: string }
+const { items, label } = Astro.props;
+---
+<nav class="snav" aria-label={label} data-snav>
+  <ol>{items.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ol>
+</nav>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-snav]').forEach((nav) => {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const pairs = links.map((a) => ({ a, s: document.getElementById(a.hash.slice(1)) })).filter((p) => p.s) as { a: HTMLAnchorElement; s: HTMLElement }[];
+    if (!pairs.length) return;
+    let current: HTMLAnchorElement | null = null;
+    const update = () => {
+      const line = innerHeight * 0.3;
+      let hit = pairs[0];
+      for (const p of pairs) if (p.s.getBoundingClientRect().top <= line) hit = p;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) hit = pairs[pairs.length - 1];
+      if (hit.a === current) return;
+      current?.removeAttribute('aria-current');
+      current = hit.a;
+      current.setAttribute('aria-current', 'true');
+      const ol = nav.querySelector('ol')!;
+      if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: current.offsetLeft - 20 });
+    };
+    let queued = false;
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+  });
+</script>
+<style>
+  .snav{position:sticky;top:calc(var(--header-h) + 32px);align-self:start;min-width:0}
+  .snav ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .snav a{display:block;margin-left:-1px;padding:7px 0 7px 16px;border-left:2px solid transparent;color:var(--ink-faint);font-size:14px;line-height:1.35;text-decoration:none}
+  .snav a:hover{color:var(--ink)}
+  .snav a[aria-current]{color:var(--ink);font-weight:600;border-left-color:var(--ai)}
+  @media (max-width:1099px){
+    .snav{top:var(--header-h);z-index:20;margin-inline:calc(var(--snav-bleed,var(--gutter)) * -1);background:var(--bg);border-bottom:1px solid var(--line)}
+    .snav ol{position:relative;display:flex;border-left:0;overflow-x:auto;scrollbar-width:none;padding-inline:calc(var(--snav-bleed,var(--gutter)) - 10px)}
+    .snav ol::-webkit-scrollbar{display:none}
+    .snav a{margin:0;padding:13px 10px 11px;white-space:nowrap;border-left:0;border-bottom:2px solid transparent}
+    .snav a[aria-current]{border-bottom-color:var(--ai)}
+  }
+</style>

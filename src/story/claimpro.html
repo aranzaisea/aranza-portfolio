@@ -1,121 +1,212 @@
-<header class="case">
-    <span class="mono">{{no}} · ClaimPro · AI claims copilot · Launched</span>
-    <h1>An AI copilot that hands the <em>hard calls</em> back to people.</h1>
-    <p class="lede">Insurance adjusters spent their days searching for what blocked each claim. I designed a copilot that finds those blockers, fills in what it can prove, and stops when it isn't sure.</p>
-    <dl class="meta detail">
-      <div><dt class="mono">Role</dt><dd>Senior Product Designer. Owned research, flows, AI behaviour, prototypes and handoff.</dd></div>
-      <div><dt class="mono">Team</dt><dd>PM, BA, 4 devs, QA, 2 visual designers, client stakeholders.</dd></div>
-      <div><dt class="mono">Timeline</dt><dd>About 6 months, 2024–25, at Perficient.</dd></div>
-      <div><dt class="mono">Context</dt><dd>Auto claims for a US administrator, shown as Harborline Insurance.</dd></div>
-    </dl>
-    <div class="stats">
-      <div class="stat"><b>−38%</b><span>claim resolution time</span></div>
-      <div class="stat"><b>90%+</b><span>adoption</span></div>
-      <div class="stat"><b>~500</b><span>adjusters</span></div>
-    </div>
-  </header>
+<header class="case" id="overview" data-nav="Overview">
+  <span class="mono">{{no}} · ClaimPro · AI claims copilot · Launched</span>
+  <h1>An AI copilot that hands the <em>hard calls</em> back to people.</h1>
+  <p class="lede">Insurance adjusters could lose hours, even days, finding out why a single claim was stuck. This is how 20 interviews turned that into a product they adopted, and how the research decided what the AI was allowed to do.</p>
+  <div class="stats">
+    <div class="stat"><b>−38%</b><span>claim resolution time*</span></div>
+    <div class="stat"><b>90%+</b><span>adoption in 2 months*</span></div>
+    <div class="stat"><b>20</b><span>interviews behind it</span></div>
+  </div>
+  <p class="foot">* Reported by the client after launch. See <a href="#results">how it was measured</a>.</p>
+  <dl class="meta detail">
+    <div><dt class="mono">Role</dt><dd>Senior Product Designer. Owned research, flows, AI behaviour, prototypes and handoff.</dd></div>
+    <div><dt class="mono">Team</dt><dd>PM, BA, 4 devs, QA, 2 visual designers, client stakeholders.</dd></div>
+    <div><dt class="mono">Timeline</dt><dd>About 6 months, 2024–25, at Perficient.</dd></div>
+    <div><dt class="mono">Context</dt><dd>Auto claims for a US administrator, shown as Harborline Insurance.</dd></div>
+  </dl>
+</header>
 
-  <section class="beat" id="problem">
-    <div class="rail"><span class="n">01</span><span class="l mono">The problem</span></div>
-    <div class="body">
-      <h2>Claims sat for weeks while people searched for what was blocking them.</h2>
-      <p class="detail">Adjusters started every day building their own priority list, retyping data from PDFs into forms, and jumping between email, phone and the case. When a claim came back, nothing said why. Supervisors approved without the evidence in one place.</p>
-      <figure class="detail">
-        <div class="shot"><img src="{{ad2}}" alt="ClaimPro Workspace: a ranked queue of claims grouped into Needs your decision, Quick wins and Ready to run, each with its blockers listed." width="1440" height="1319"></div>
-        <figcaption>The Workspace that replaced it: claims ranked by SLA, financial exposure and closeness to closing, with the blockers named on each card. <span class="tag ship">Shipped</span></figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="beat" id="problem" data-nav="The problem">
+  <p class="kick mono">01 · The problem</p>
+  <h2>Claims sat for weeks, and nobody could see why.</h2>
+  <p class="detail">Adjusters worked in a tool that stored claims but didn’t help move them. They planned each day by hand, retyped data from PDFs, and chased missing documents by email and phone. When the carrier returned a claim, it often didn’t say why, and the loop started again.</p>
+  <ol class="loop detail" aria-label="The claim process before ClaimPro">
+    <li><b>Assign</b><span>A supervisor opens the case</span></li>
+    <li class="hot"><b>Plan</b><span>No signal of what is urgent</span></li>
+    <li class="hot"><b>Review</b><span>Only 10–15% of form fields apply</span></li>
+    <li class="hot"><b>Chase</b><span>Dead time waiting for replies</span></li>
+    <li><b>Submit</b><span>The carrier evaluates</span></li>
+    <li class="hot"><b>Returned</b><span>Hours or days to find the cause</span></li>
+    <li><b>Repeat</b><span>Every return restarts the loop</span></li>
+  </ol>
+  <figure class="detail">
+    <div class="shot"><img src="{{before-form}}" alt="The original claim screen: one long form with many empty fields and no guidance about what is missing." width="1440" height="920" loading="lazy"></div>
+    <figcaption>The original tool, anonymised. One long form for every claim type, with nothing pointing to what was missing.</figcaption>
+  </figure>
+  <p class="detail"><strong>The client wanted AI in this workflow.</strong> Before deciding what the AI should do, I needed to know where the time was really going.</p>
+</section>
 
-  <section class="beat" id="found">
-    <div class="rail"><span class="n">02</span><span class="l mono">What I found</span></div>
-    <div class="body">
-      <h2>Speed wasn't the bottleneck. Trust was.</h2>
-      <p class="detail">I interviewed about 15 adjusters and 5 supervisors, ran a heuristic evaluation of the legacy tool, and benchmarked other claims platforms.</p>
-      <p class="insight">The job wasn't processing claims. It was searching for what blocked them.</p>
-      <p class="detail">The client wanted AI in the workflow, and the interviews made the risk clear: an AI that fills in a claim wrongly is worse than no AI. Four questions shaped everything after that.</p>
-      <div class="qs detail">
-        <div class="q"><b>What should I work on first?</b><span>A queue ranked by the AI that shows the reason for each rank.</span></div>
-        <div class="q"><b>Can I trust what it filled in?</b><span>Confidence and source on every value.</span></div>
-        <div class="q"><b>What happens when it isn't sure?</b><span>It leaves the field empty and asks.</span></div>
-        <div class="q"><b>Who decided, and why?</b><span>Every AI action and human override is logged with a reason.</span></div>
-      </div>
+<section class="beat" id="research" data-nav="Research">
+  <p class="kick mono">02 · Research</p>
+  <h2>One question led the research: how does a claim really move, and where does it get stuck?</h2>
+  <p class="detail">I spoke to both sides of the work. Adjusters carry a claim day to day; supervisors approve what goes over the policy limit. I ran the interviews in about two weeks and checked what people told me against the tool itself.</p>
+  <div class="methods detail">
+    <div class="mgroup">
+      <span class="mono">Explore the problem</span>
+      <div class="method"><b>20 interviews</b><span>About 15 adjusters and 5 supervisors, all daily users of the old tool.</span></div>
+      <div class="method"><b>Remote shadowing</b><span>Adjusters shared their screen on Zoom while they worked.</span></div>
+      <div class="method"><b>Benchmark and desk research</b><span>Other claims platforms and how claims operations work.</span></div>
     </div>
-  </section>
+    <div class="mgroup">
+      <span class="mono">Evaluate a design</span>
+      <div class="method"><b>Heuristic evaluation</b><span>The old tool, screen by screen, against Nielsen’s heuristics.</span></div>
+      <div class="method"><b>Prototype test</b><span>10 adjusters and 5 supervisors, with their most common daily tasks.</span></div>
+    </div>
+  </div>
+  <div class="detail">
+    <h3>From notes to decisions</h3>
+    <ol class="path">
+      <li><b>Affinity map</b><span>Grouped what people repeated</span></li>
+      <li><b>Service blueprint</b><span>Mapped the process as it was</span></li>
+      <li><b>Impact × effort</b><span>Ranked what to solve first</span></li>
+    </ol>
+  </div>
+  <p class="aside detail">I used Claude to organise anonymised notes and point out recurring patterns. What adjusters actually said decided which ones were real.</p>
+</section>
 
-  <section class="beat" id="decision">
-    <div class="rail"><span class="n">03</span><span class="l mono">The key decision</span></div>
-    <div class="body">
-      <h2>Below 85% confidence, the AI stops guessing and a person decides.</h2>
-      <p class="detail">Our first version only made information easier to read, and testing with 10 adjusters and 5 supervisors showed it saved little time. So the concept changed: from a dashboard to a workspace, with a copilot that finds problems on its own, and one rule everyone could repeat in a sentence.</p>
-      <div class="choice detail">
-        <div class="col kept">
-          <span class="mono">What I chose</span>
-          <ul>
-            <li><b>One visible threshold: 85%, and 95% for money.</b>People can state the rule in one sentence. <span><span class="tag ship">Shipped</span></span></li>
-            <li><b>Leave uncertain fields empty, with a one-line reason.</b>A blank gets checked; fixing a wrong value costs more than filling a blank. <span><span class="tag hyp">Hypothesis</span></span></li>
-            <li><b>Automation the adjuster starts, with a 10-minute undo.</b>Nothing reaches a claimant without a person reading it. <span><span class="tag ship">Shipped</span></span></li>
-          </ul>
-        </div>
-        <div class="col dropped">
-          <span class="mono">What I discarded</span>
-          <ul>
-            <li><b>Pre-filled best guesses</b>They look finished, so people skim past them.</li>
-            <li><b>Per-field tuned models</b>More accurate on paper, and no one could explain them.</li>
-            <li><b>Fully automatic follow-ups</b>Faster, and one wrong message to a claimant costs the trust we were building.</li>
-          </ul>
-        </div>
-      </div>
-      <figure>
-        <div class="shot"><img src="{{ad12}}" alt="Claim draft being built by the copilot from the uploaded files: every field the AI filled shows its confidence, from 95% to 99%, next to a live log of what it extracted." width="1440" height="1024"></div>
-        <figcaption>The copilot drafts the claim while the files upload, and every field it fills shows its confidence. Nothing below the threshold is filled in. <span class="tag ship">Shipped</span></figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="beat" id="findings" data-nav="Findings">
+  <p class="kick mono">03 · What I found</p>
+  <h2>Five patterns. Four of them showed up in two different methods.</h2>
+  <p class="insight">The job wasn’t processing claims. It was searching for what blocked them.</p>
+  <div class="find detail" role="table" aria-label="Research findings and their evidence">
+    <div class="frow fhead" role="row"><span role="columnheader">Pattern</span><span role="columnheader">Heard in interviews</span><span role="columnheader">Seen in the old tool</span></div>
+    <div class="frow" role="row"><b role="rowheader">No way to prioritise</b><span role="cell" data-l="Heard">Which cases are critical? Which are close to closing?</span><span role="cell" data-l="Seen">The dashboard showed no urgency. Every case sat in one list.</span></div>
+    <div class="frow" role="row"><b role="rowheader">High cognitive load</b><span role="cell" data-l="Heard">Finding the problem is like looking for a needle in a haystack.</span><span role="cell" data-l="Seen">Every claim showed every form. Only 10–15% of it applied.</span></div>
+    <div class="frow" role="row"><b role="rowheader">No traceability</b><span role="cell" data-l="Heard">A returned case doesn’t say why.</span><span role="cell" data-l="Seen">History showed who touched a case and when, never why.</span></div>
+    <div class="frow" role="row"><b role="rowheader">Structure that fights the process</b><span role="cell" data-l="Heard">The tool doesn’t guide you at all.</span><span role="cell" data-l="Seen">Forms followed the system’s logic, not the adjuster’s steps.</span></div>
+    <div class="frow" role="row"><b role="rowheader">A fragmented system</b><span role="cell" data-l="Heard">From the case to email, then a call, then hunting for a contact.</span><span role="cell" class="none" data-l="Seen">Interviews only</span></div>
+  </div>
+  <p class="foot detail">Interview lines are paraphrased from comments that came up repeatedly.</p>
+  <p class="detail"><strong>The interviews also set a limit.</strong> Adjusters wanted visibility, guidance and order, and they wanted to stay in control. An AI that fills in a claim wrongly is worse than no AI, because someone has to find the mistake first.</p>
+</section>
 
-  <section class="beat" id="built">
-    <div class="rail"><span class="n">04</span><span class="l mono">What I built</span></div>
-    <div class="body">
-      <h2>Every AI suggestion arrives with its evidence.</h2>
-      <p class="detail">The shipped rules, carried through the moments where they matter most. These screens extend the original product to show how each rule behaves in more states.</p>
-      <div class="gallery detail">
-        <figure>
-          <div class="shot"><img src="{{ad13}}" alt="Low-confidence review: the AI's reading of the odometer, the source photo and policy document side by side, and three ranked values to choose from." width="1440" height="1024"></div>
-          <figcaption><strong>Reviewing a low-confidence field.</strong> The source next to the reading, ranked alternatives, and a decision that gets logged. <span class="tag ext">✦ Extension</span></figcaption>
-        </figure>
-        <figure>
-          <div class="shot"><img src="{{su6}}" alt="AI Copilot settings with an impact preview: turning on auto-request documentation would move the Ready to run lane from 4 to 16 claims, with guardrails that don't change." width="1440" height="1024"></div>
-          <figcaption><strong>Autonomy as a setting.</strong> Before saving, admins see how a change would affect today's queue and which guardrails stay locked. <span class="tag ext">✦ Extension</span> <span class="tag hyp">Hypothesis</span></figcaption>
-        </figure>
-        <figure>
-          <div class="shot"><img src="{{ad24}}" alt="Approval package for a supervisor: overage explained, similar-claims match, evidence documents and the adjuster's note, prepared by AI for review before sending." width="1440" height="1024"></div>
-          <figcaption><strong>Approvals with the evidence attached.</strong> The AI prepares the package; the adjuster reviews it, adds a note and sends it. <span class="tag ext">✦ Extension</span></figcaption>
-        </figure>
-      </div>
+<section class="beat" id="strategy" data-nav="Strategy">
+  <p class="kick mono">04 · Strategy</p>
+  <h2>Scope by trust, not by number of features.</h2>
+  <p class="detail">The client wanted more complex AI in the first release, such as bulk actions across many claims. The research pointed elsewhere, and we had a six-month contract. So I ranked the findings by impact and effort, aligned the PM and BA, and we took a phased plan to the client together.</p>
+  <div class="choice detail">
+    <div class="col kept">
+      <span class="mono">Phase 1 · Shipped</span>
+      <ul>
+        <li><b>A queue that explains its order</b>Answers “what do I work on first?”</li>
+        <li><b>Confidence and source on every field</b>Answers “can I trust what it filled in?”</li>
+        <li><b>A threshold and levels of autonomy</b>Answers “what happens when it isn’t sure?”</li>
+        <li><b>A record of who decided, and why</b>Answers “what changed on this claim?”</li>
+      </ul>
     </div>
-  </section>
+    <div class="col later">
+      <span class="mono">Phase 2 · Designed and documented</span>
+      <ul>
+        <li><b>Bulk AI actions</b>One calibration error would repeat across many claims.</li>
+        <li><b>Pattern detection across the portfolio</b>Useful, with less impact on an adjuster’s day.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="detail">
+    <h3>The rule that made the strategy concrete</h3>
+    <p class="rule"><b>85%</b><span>Below 85% confidence, the AI stops and a person decides. For money, the bar is 95%.</span></p>
+    <p>We agreed on 85% with stakeholders and developers. Set higher, the AI lost too much autonomy on low-risk work. Set lower, adjusters didn’t trust it.</p>
+  </div>
+</section>
 
-  <section class="beat" id="result">
-    <div class="rail"><span class="n">05</span><span class="l mono">What happened</span></div>
-    <div class="body">
-      <h2>Weeks became days, and the old tool was retired.</h2>
-      <div class="result">
-        <div><b>−38%</b><span>claim resolution time, client-reported over 3 months. Some claims now close in hours.</span></div>
-        <div><b>90%+</b><span>adoption among ~500 adjusters. The rest were still in training at 2 months.</span></div>
-        <div><b>1</b><span>tool across the company. ClaimPro replaced the previous one.</span></div>
-      </div>
-      <div class="learn detail">
-        <span class="mono">What I'd do differently</span>
-        <p>Track overrides from day one: how often adjusters correct the AI, and why. That data shows where autonomy can safely grow next.</p>
-      </div>
-    </div>
-  </section>
+<section class="beat" id="testing" data-nav="Testing">
+  <p class="kick mono">05 · Testing</p>
+  <h2>The test showed our first concept was too timid.</h2>
+  <p class="detail">We tested the second iteration with 10 adjusters and 5 supervisors, using a script and the tasks they do most. The screens were clearer, but the AI only made information easier to read. It didn’t save much time, so we changed the concept.</p>
+  <figure class="detail">
+    <div class="shot"><img src="{{iteration2}}" alt="Iteration 2: a light dashboard listing critical cases near resolution and active claims in tables." width="1440" height="920" loading="lazy"></div>
+    <figcaption>The version we tested: a better dashboard, but still a place to look things up.</figcaption>
+  </figure>
+  <h3 class="detail">What changed after the test</h3>
+  <div class="shifts detail">
+    <div><b>The AI finds the problem</b><span>It reviews each case and names what blocks it, instead of waiting to be asked.</span></div>
+    <div><b>The day is already ordered</b><span>Claims are ranked by deadline, exposure and how close they are to closing.</span></div>
+    <div><b>Control stays available</b><span>People who prefer to prioritise by hand still can, in the Portfolio.</span></div>
+  </div>
+</section>
 
-  <footer class="next">
-    <div class="deep">
-      <span class="mono">Want the full process?</span>
-      <p>Research artifacts, the service blueprint, every failure state, all four trade-offs and the design system behind ClaimPro.</p>
-      <a class="btn-primary" href="/work/claimpro/deep/">Read the deep dive <span aria-hidden="true">→</span></a>
-    </div>
-    {{next}}
-  </footer>
+<section class="beat" id="solution" data-nav="Solution">
+  <p class="kick mono">06 · The solution</p>
+  <h2>Three moments, each one answering a finding.</h2>
+  <div class="gallery">
+    <figure>
+      <p class="answers"><span class="mono">Finding</span> No way to prioritise</p>
+      <h3>The queue says where to start, and why</h3>
+      <div class="shot"><img src="{{ad2}}" alt="ClaimPro Workspace: ranked claims grouped into Needs your decision, Quick wins and Ready to run, each with its blockers listed." width="1440" height="1319" loading="lazy"></div>
+      <figcaption>Each card names its blockers, the next action and the effort it takes. <span class="tag ship">Shipped</span></figcaption>
+    </figure>
+    <figure class="detail">
+      <p class="answers"><span class="mono">Finding</span> High cognitive load</p>
+      <h3>The AI reads the documents and drafts the claim</h3>
+      <div class="shot"><img src="{{ad12}}" alt="Claim draft built by the copilot from uploaded files, with a confidence value on every field and a live log of what it extracted." width="1440" height="1024" loading="lazy"></div>
+      <figcaption>Every field shows its confidence, so adjusters check the doubtful ones instead of everything. <span class="tag ship">Shipped</span></figcaption>
+    </figure>
+    <figure class="detail">
+      <p class="answers"><span class="mono">Finding</span> People must stay in control</p>
+      <h3>When it isn’t sure, it shows the evidence and asks</h3>
+      <div class="shot"><img src="{{ad13}}" alt="Low-confidence review: the AI's reading of the odometer next to the source photo and the policy document, with three ranked values to choose from." width="1440" height="1024" loading="lazy"></div>
+      <figcaption>The source sits next to the reading, and the person’s choice is logged with a reason. <span class="tag ext">✦ Extension</span></figcaption>
+    </figure>
+  </div>
+  <p class="foot detail">UI adapted to protect the client’s confidentiality. ✦ Extension marks a screen I designed in 2026, after the project, to show a state the original scope didn’t cover. It has not been tested with users.</p>
+</section>
+
+<section class="beat" id="before-after" data-nav="Before and after">
+  <p class="kick mono">07 · Before and after</p>
+  <h2>From “how many claims do I have?” to “what do I do now, and why?”</h2>
+  <div class="pair detail">
+    <figure>
+      <div class="shot"><img src="{{before-dashboard}}" alt="The original dashboard: three counters and a plain table of claims in no particular order." width="1440" height="870" loading="lazy"></div>
+      <figcaption><strong>Before.</strong> Counters and a list. Anonymised.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="{{ad2}}" alt="The ClaimPro Workspace with ranked claims, reasons and blockers." width="1440" height="1319" loading="lazy"></div>
+      <figcaption><strong>After.</strong> Priorities, reasons and blockers.</figcaption>
+    </figure>
+  </div>
+  <div class="ba" role="table" aria-label="The work before and after ClaimPro">
+    <div class="brow bhead" role="row"><span role="columnheader">The work</span><span role="columnheader">Before</span><span role="columnheader">With ClaimPro</span></div>
+    <div class="brow" role="row"><b role="rowheader">Resolve a claim</b><span role="cell" data-l="Before">Weeks</span><span role="cell" data-l="With ClaimPro">Days, some in hours</span></div>
+    <div class="brow" role="row"><b role="rowheader">Find what blocks it</b><span role="cell" data-l="Before">Hours, sometimes days</span><span role="cell" data-l="With ClaimPro">Blockers listed on the claim</span></div>
+    <div class="brow" role="row"><b role="rowheader">Plan the day</b><span role="cell" data-l="Before">Filter and sort by hand</span><span role="cell" data-l="With ClaimPro">A ranked queue, with reasons</span></div>
+    <div class="brow" role="row"><b role="rowheader">Fill in a claim</b><span role="cell" data-l="Before">Retype PDFs into a form where 10–15% applies</span><span role="cell" data-l="With ClaimPro">Review a draft, with fields for that claim type</span></div>
+    <div class="brow" role="row"><b role="rowheader">Understand a change</b><span role="cell" data-l="Before">Who and when</span><span role="cell" data-l="With ClaimPro">Who, when and why</span></div>
+  </div>
+</section>
+
+<section class="beat" id="results" data-nav="Results">
+  <p class="kick mono">08 · Results</p>
+  <h2>Claims closed faster, and the old tool was retired.</h2>
+  <div class="chart" role="img" aria-label="Claim resolution time, indexed. Before: 100. After: 62, a 38 percent reduction.">
+    <p class="mono">Claim resolution time · before = 100</p>
+    <div class="bar"><span>Before</span><i style="width:100%"></i><b>100</b></div>
+    <div class="bar after"><span>After</span><i style="width:62%"></i><b>62</b></div>
+  </div>
+  <div class="result">
+    <div><b>−38%</b><span>claim resolution time</span><small>Client report · 3 months</small></div>
+    <div><b>90%+</b><span>adoption among ~500 adjusters. The rest were still in training.</span><small>Client report · 2 months after launch</small></div>
+    <div><b>1</b><span>standard tool. ClaimPro replaced the previous one company-wide.</span><small>Client report</small></div>
+  </div>
+  <div class="limits detail">
+    <h3>How to read these numbers</h3>
+    <p>My work ended at launch, and the client shared these results afterwards. ClaimPro went live for everyone at once, with no pilot or control group, so other changes may have contributed to the drop in resolution time.</p>
+  </div>
+</section>
+
+<section class="beat" id="learnings" data-nav="Learnings">
+  <p class="kick mono">09 · What I learned</p>
+  <h2>In an AI product, the research decides what the AI shouldn’t do.</h2>
+  <div class="shifts two detail">
+    <div><b>I’d pilot with one team first</b><span>A baseline before launch would show how much of the change came from the design.</span></div>
+    <div><b>I’d track corrections from day one</b><span>How often adjusters correct the AI, and why, shows where its autonomy can safely grow.</span></div>
+  </div>
+</section>
+
+<footer class="next">
+  <div class="deep">
+    <span class="mono">Want the full process?</span>
+    <p>The affinity map, service blueprint, heuristic evaluation, failure states and design trade-offs.</p>
+    <a class="btn-primary" href="/work/claimpro/deep/">Read the deep dive <span aria-hidden="true">→</span></a>
+  </div>
+  {{next}}
+</footer>

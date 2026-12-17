@@ -1,8 +1,7 @@
 ---
 import '../styles/global.css';
 import { ui, home, altPath, CV, EMAIL, LINKEDIN, WEBTOON, SITE, patternsUrl, type Lang } from '../i18n/ui';
-import { STORIES } from '../story';
-const storySlugs = Object.keys(STORIES);
+import { STORIES, STORIES_ES } from '../story';
 
 interface Props {
   lang: Lang; title: string; description: string; ogImage?: string; jsonLd?: object;
@@ -10,6 +9,7 @@ interface Props {
 }
 const { lang, title, description, ogImage = '/og/home.png', jsonLd, variant = 'page', crumbs, noindex = false, noAlt = false } = Astro.props;
 const t = ui[lang];
+const storySlugs = Object.keys(lang === 'es' ? STORIES_ES : STORIES);
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE).href;
 const enUrl = new URL(altPath(path, 'en'), SITE).href;
@@ -61,7 +61,7 @@ const anchor = (id: string) => (variant === 'home' ? `#${id}` : `${h}#${id}`);
       v=(q&&/^(skim|standard|deep)$/.test(q))?q:localStorage.getItem('depth');}catch(e){}
       if(v&&/^(skim|standard|deep)$/.test(v))d.dataset.depth=v;
       // Story cases: the story page shows Skim/Standard, the full case lives at /deep/.
-      var m=location.pathname.match(/^\/work\/([^\/]+)\/(deep\/)?$/),S=window.__STORIES__||[];
+      var m=location.pathname.match(/^(?:\/es)?\/work\/([^\/]+)\/(deep\/)?$/),S=window.__STORIES__||[];
       if(m&&S.indexOf(m[1])>-1){d.dataset.story=m[2]?'deep':'story';if(m[2])d.dataset.depth='deep';else if(d.dataset.depth==='deep')d.dataset.depth='standard';}
       try{var w=localStorage.getItem('why');if(w==='off')d.dataset.why='off';}catch(e){}})();
   </script>

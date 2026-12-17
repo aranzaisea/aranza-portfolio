@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Dial from '../Dial.astro';
-import { ui, home, caseUrl, SITE } from '../../i18n/ui';
+import SectionNav from '../SectionNav.astro';
+import { ui, home, caseUrl, SITE, type Lang } from '../../i18n/ui';
 import { bySlug, nextCase } from '../../data/cases';
 import './story.css';
 
-const { slug, html } = Astro.props as { slug: string; html: string };
-const lang = 'en';
+const { slug, html, lang = 'en' } = Astro.props as { slug: string; html: string; lang?: Lang };
 const t = ui[lang];
 const meta = bySlug(slug);
 const nx = nextCase(slug);
@@ -14,7 +14,9 @@ const next = `<a class="nx" href="${caseUrl(lang, nx.slug)}"><span class="mono">
 const body = html
   .replaceAll('{{no}}', `case_${meta.no}`)
   .replaceAll('{{next}}', next)
-  .replace(/\{\{(\w+)\}\}/g, (_, k) => `/story/${slug}/${k}.webp`);
+  .replace(/\{\{([\w-]+)\}\}/g, (_, k) => `/story/${slug}/${k}.webp`);
+// A story gets the section menu when its sections carry data-nav labels.
+const sections = [...html.matchAll(/id="([\w-]+)" data-nav="([^"]+)"/g)].map(([, id, label]) => ({ id, label }));
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: meta.seoTitle[lang], description: meta.seoDesc[lang],
   url: new URL(caseUrl(lang, meta.slug), SITE).href, inLanguage: lang, image: new URL(`/og/${meta.slug}.png`, SITE).href,
@@ -23,6 +25,11 @@ const jsonLd = {
 ---
 <Base lang={lang} title={`${meta.seoTitle[lang]} | Aranza Isea`} description={meta.seoDesc[lang]} ogImage={`/og/${meta.slug}.png`} jsonLd={jsonLd} variant="case"
   crumbs={[{ label: t.allWork, href: home(lang) + '#work' }, { label: meta.name }]}>
-  <Fragment slot="tools"><Dial lang={lang} why={false} /></Fragment>
-  <article class="story wrap" set:html={body} />
+  <Fragment slot="tools"><Dial lang={lang} why={false} standardTime={sections.length > 0 ? "6m" : undefined} /></Fragment>
+  {sections.length > 0 ? (
+    <div class="storynav">
+      <SectionNav items={sections} label={t.sections} />
+      <article class="story wrap" set:html={body} />
+    </div>
+  ) : <article class="story wrap" set:html={body} />}
 </Base>

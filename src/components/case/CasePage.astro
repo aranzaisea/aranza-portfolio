@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Dial from '../Dial.astro';
 import Img from '../Img.astro';
+import SectionNav from '../SectionNav.astro';
 import { render } from 'astro:content';
 import { ui, home, caseUrl, SITE, type Lang } from '../../i18n/ui';
 import { bySlug, nextCase } from '../../data/cases';
@@ -14,6 +15,10 @@ const t = ui[lang];
 const meta = bySlug(d.case);
 const nx = nextCase(d.case);
 const { Content } = await render(entry);
+// Section menu, read from the case's own sections. On for ClaimPro; add a slug to turn it on elsewhere.
+const sections = ['claimpro'].includes(d.case)
+  ? [...(entry.body ?? '').matchAll(/<Section n="\d+" id="([\w-]+)" label="([^"]+)"/g)].map(([, id, label]) => ({ id, label }))
+  : [];
 const statusKind = meta.status === 'concept' ? 'concept' : 'live';
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: meta.seoTitle[lang], description: meta.seoDesc[lang],
@@ -77,7 +82,10 @@ const legend = lang === 'en'
       </div>
     )}
 
-    <div class="case__body"><Content components={C} /></div>
+    <div class:list={['case__body', { 'case__body--nav': sections.length > 0 }]}>
+      {sections.length > 0 && <SectionNav items={sections} label={t.sections} />}
+      <div class="case__content"><Content components={C} /></div>
+    </div>
 
     <nav class="wrap nextcase" aria-label={t.next}>
       <a href={caseUrl(lang, nx.slug)}>
@@ -121,6 +129,13 @@ const legend = lang === 'en'
   .legend p{margin:0}
   .marker-demo{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ai);color:var(--on-accent);font:600 12px/24px var(--mono);text-align:center;box-shadow:0 0 0 4px rgba(71,87,207,.2)}
   .case__body{padding-bottom:24px}
+  .case__body--nav{--snav-bleed:0px}
+  @media (min-width:1100px){
+    .case__body--nav{display:grid;grid-template-columns:180px minmax(0,1fr);max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter)}
+    .case__body--nav :global(.snav){margin-top:clamp(88px,9vw,128px)}
+    .case__content{min-width:0}
+  }
+  @media (max-width:1099px){.case__body--nav :global(.snav){margin-top:40px}.case__body--nav :global(.snav ol){padding-inline:calc(var(--gutter) - 10px)}.case__body--nav :global(.cs-sec){scroll-margin-top:0}}
   .nextcase{margin-top:96px}
   .nextcase a{display:grid;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,40px);background:var(--panel-2);position:relative;transition:border-color .15s}
   .nextcase a:hover{border-color:var(--ink-faint)}

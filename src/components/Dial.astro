@@ -1,9 +1,9 @@
 ---
 import { ui, type Lang } from '../i18n/ui';
-interface Props { lang: Lang; why?: boolean }
-const { lang, why = true } = Astro.props;
+interface Props { lang: Lang; why?: boolean; standardTime?: string }
+const { lang, why = true, standardTime } = Astro.props;
 const t = ui[lang];
-const opts = [['skim', t.depth.skim, t.depth.tSkim], ['standard', t.depth.standard, t.depth.tStandard], ['deep', t.depth.deep, t.depth.tDeep]];
+const opts = [['skim', t.depth.skim, t.depth.tSkim], ['standard', t.depth.standard, standardTime ?? t.depth.tStandard], ['deep', t.depth.deep, t.depth.tDeep]];
 ---
 <div class="dial" role="group" aria-label={t.depth.label}>
   {opts.map(([k, l, tm]) => <button type="button" data-set-depth={k} aria-pressed={k === 'standard' ? 'true' : 'false'}>{l}<span class="t">· {tm}</span></button>)}

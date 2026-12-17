@@ -112,3 +112,70 @@
 
 /* Skim: only headlines, the insight, key images and results */
 html[data-depth=skim] .story .detail { display: none !important; }
+
+/* Long-form story with a section menu (ClaimPro) */
+.storynav { max-width: 1280px; margin: 0 auto; padding-inline: var(--gutter); }
+.storynav > .story.wrap { max-width: none; padding: 0; margin: 0; }
+@media (min-width: 1100px) { .storynav { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 64px; } .storynav > .snav { margin-top: 68px; } }
+@media (max-width: 1099px) { .storynav .story [id] { scroll-margin-top: 52px; } }
+.storynav .beat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 72px; }
+.storynav .beat > *, .storynav .beat > div > * { min-width: 0; }
+.storynav .story h1 { font-size: clamp(32px, 4.6vw, 52px); }
+.storynav .story h2 { max-width: 26ch; }
+.storynav .story h3 { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; margin: 0 0 12px; }
+.storynav .story .beat p { margin: 0; max-width: 66ch; color: var(--ink-2); }
+.storynav .story .beat p.kick { color: var(--ai); margin-bottom: -8px; }
+.storynav .story p strong, .storynav .story figcaption strong { color: var(--ink); font-weight: 600; }
+.storynav .story .foot, .storynav .story .beat p.foot { margin: 0; font-size: 14px; color: var(--ink-3); max-width: 72ch; }
+.storynav .story .beat p.insight { color: var(--ink); font-size: clamp(20px, 2.4vw, 26px); max-width: 34ch; }
+.storynav .story .beat p.aside { font-size: 15px; background: var(--ai-soft); border-radius: 10px; padding: 14px 18px; }
+.storynav .story figure { margin: 0; align-content: start; }
+.storynav .loop { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.storynav .loop li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; }
+.storynav .loop li.hot { background: var(--human-soft); border-color: color-mix(in srgb, var(--human) 35%, transparent); }
+.storynav .loop b { font-size: 15px; font-weight: 600; }
+.storynav .loop span { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.storynav .methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.storynav .mgroup { display: grid; align-content: start; }
+.storynav .mgroup > .mono { padding-bottom: 10px; border-bottom: 1px solid var(--ink); color: var(--ink); }
+.storynav .method { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.storynav .method b, .storynav .shifts b { font-weight: 600; }
+.storynav .method span, .storynav .shifts span { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.storynav .path { list-style: none; counter-reset: p; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.storynav .path li { counter-increment: p; display: grid; gap: 2px; border-top: 2px solid var(--ai); padding-top: 12px; }
+.storynav .path b { font-weight: 600; } .storynav .path b::before { content: counter(p) ". "; color: var(--ai); }
+.storynav .path span { font-size: 15px; color: var(--ink-2); }
+.storynav .find, .storynav .ba { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.storynav .frow, .storynav .brow { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 16px 20px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.storynav .frow:first-child, .storynav .brow:first-child { border-top: 0; }
+.storynav .frow b, .storynav .brow b { color: var(--ink); font-weight: 600; }
+.storynav .fhead, .storynav .bhead { font-size: 14px; color: var(--ink-3); padding-block: 12px; }
+.storynav .frow .none { color: var(--ink-3); }
+.storynav .brow:not(.bhead) span:last-child { color: var(--ok); font-weight: 600; }
+.storynav .col.later { border: 1px dashed var(--line); }
+.storynav .story .beat p.rule { display: flex; align-items: center; gap: 20px; margin-bottom: 16px; max-width: 60ch; color: var(--ink); font-size: 19px; line-height: 1.4; }
+.storynav .rule b { font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--human); }
+.storynav .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.storynav .story .pair img { aspect-ratio: 1440 / 900; object-fit: cover; object-position: top left; }
+.storynav .shifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.storynav .shifts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.storynav .shifts div { display: grid; gap: 4px; align-content: start; border-top: 1px solid var(--ink); padding-top: 12px; }
+.storynav .gallery { gap: 64px; }
+.storynav .story .beat p.answers { font-size: 14px; color: var(--human); } .storynav .answers .mono { margin-right: 6px; }
+.storynav .story figure h3 { margin: -4px 0 6px; }
+.storynav .story figcaption { font-size: 15px; display: block; } .storynav .story figcaption .tag { margin-left: 6px; }
+.storynav .chart { display: grid; gap: 10px; max-width: 720px; }
+.storynav .bar { display: grid; grid-template-columns: 64px minmax(0, 1fr) 40px; align-items: center; gap: 12px; font-size: 15px; }
+.storynav .bar i { height: 28px; border-radius: 4px; background: #B9C0CF; } .storynav .bar.after i { background: var(--ok); }
+.storynav .bar b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.storynav .result small { display: block; margin-top: 10px; font-size: 13px; color: var(--ink-3); }
+.storynav .limits { border-left: 3px solid var(--line); padding-left: 20px; } .storynav .story .limits h3 { margin-bottom: 4px; }
+@media (max-width: 900px) { .storynav .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .storynav .loop li:last-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .storynav .beat { padding-block: 52px; gap: 20px; }
+  .storynav .methods, .storynav .path, .storynav .pair, .storynav .shifts, .storynav .shifts.two { grid-template-columns: minmax(0, 1fr); }
+  .storynav .fhead, .storynav .bhead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .storynav .frow, .storynav .brow { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px; }
+  .storynav [data-l]::before { content: attr(data-l) ": "; color: var(--ink-3); font-weight: 400; }
+  .storynav .rule { align-items: flex-start; }
+}
