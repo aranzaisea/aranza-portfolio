@@ -37,7 +37,13 @@
     <div class="shot"><img src="{{before-form}}" alt="La pantalla original: un formulario largo con muchos campos vacíos y ninguna guía sobre lo que falta." width="1440" height="920" loading="lazy"></div>
     <figcaption>La herramienta original, anonimizada. Un formulario largo para todo tipo de reclamo, sin nada que señalara lo que faltaba.</figcaption>
   </figure>
-  <p class="detail"><strong>El cliente quería IA en este flujo.</strong> Antes de decidir qué tenía que hacer la IA, necesitaba saber dónde se iba realmente el tiempo.</p>
+  <h3 class="detail">Con qué arrancamos</h3>
+  <div class="shifts detail">
+    <div><b>Un objetivo</b><span>El cliente quería IA en este flujo desde el primer día.</span></div>
+    <div><b>Una herramienta vieja</b><span>Unos 500 ajustadores dependían de ella todos los días.</span></div>
+    <div><b>Seis meses</b><span>Un contrato para ir del research al lanzamiento.</span></div>
+  </div>
+  <p class="detail">Lo que no teníamos era una respuesta clara sobre dónde se iba el tiempo. Eso fue lo que salí a averiguar.</p>
 </section>
 
 <section class="beat" id="research" data-nav="Research">
@@ -101,8 +107,23 @@
   </div>
 </section>
 
+<section class="beat" id="why-ai" data-nav="Por qué IA">
+  <p class="kick mono">04 · Por qué IA</p>
+  <h2>Usamos IA solo donde el trabajo la necesitaba.</h2>
+  <p class="detail">El cliente quería IA. El research nos dijo dónde tenía sentido, y dónde era mejor una regla simple o una persona.</p>
+  <div class="lanes">
+    <div class="ai"><b>IA</b><em>Para leer y preparar</em><ul><li>Leer PDFs, fotos e informes que no comparten una estructura</li><li>Ordenar la cola y explicar el orden</li><li>Señalar qué traba un reclamo</li></ul></div>
+    <div class="ru"><b>Una regla fija</b><em>Cuando hay una sola respuesta correcta</em><ul><li>Comparar un monto con el límite de la póliza</li><li>Pasar a una persona lo que no llega al umbral</li></ul></div>
+    <div class="hu"><b>Una persona</b><em>Cuando la decisión afecta a alguien</em><ul><li>Aprobar o rechazar un reclamo</li><li>Liberar un pago</li><li>Elegir cuando dos fuentes no coinciden</li></ul></div>
+  </div>
+  <div class="detail">
+    <h3>¿Por qué no un mejor dashboard?</h3>
+    <p>Lo diseñamos y lo probamos. La información quedó más clara, pero el ajustador todavía tenía que encontrar el problema por su cuenta. Por eso ClaimPro pasó a ser un copiloto. <a href="#testing">Ver el test</a></p>
+  </div>
+</section>
+
 <section class="beat" id="strategy" data-nav="Estrategia">
-  <p class="kick mono">04 · Estrategia</p>
+  <p class="kick mono">05 · Estrategia</p>
   <h2>Elegimos el alcance por confianza, no por cantidad de funciones.</h2>
   <p class="detail">El cliente quería una IA más compleja en la primera versión, como acciones masivas sobre muchos reclamos. El research apuntaba a otro lado y teníamos un contrato de seis meses. Ordené los hallazgos por impacto y esfuerzo, alineé al PM y al BA, y llevamos juntos al cliente un plan por fases.</p>
   <div class="choice detail">
@@ -125,8 +146,21 @@
   </div>
 </section>
 
+<section class="beat" id="design" data-nav="Proceso de diseño">
+  <p class="kick mono">06 · Proceso de diseño</p>
+  <h2>Pasé de los hallazgos a un producto en cuatro pasos.</h2>
+  <p class="detail">Esta es la misma pantalla, el detalle del reclamo, en cada paso. Revisé los diseños con el equipo, ajusté los detalles con desarrollo y mostré los avances al cliente en demos.</p>
+  <ol class="evo detail">
+    <li><figure><div class="shot"><img src="{{step-wireframe}}" alt="Wireframe del detalle del reclamo con notas amarillas sobre quién valida cada paso y qué marca la IA." width="1200" height="767" loading="lazy"></div><figcaption><strong>1. Wireframe.</strong> Puse el estado, los documentos y lo que detecta la IA en una sola pantalla. Las notas amarillas marcan las preguntas abiertas: ¿quién valida cada paso y de dónde sale la respuesta de la IA?</figcaption></figure></li>
+    <li><figure><div class="shot"><img src="{{step-iteration1}}" alt="Primera iteración: detalle del reclamo con revisiones de la IA, confianza y enlaces al razonamiento." width="1200" height="767" loading="lazy"></div><figcaption><strong>2. Iteración 1.</strong> La IA revisa cada paso, y cada revisión enlaza a su razonamiento.</figcaption></figure></li>
+    <li><figure><div class="shot"><img src="{{step-iteration2}}" alt="Segunda iteración: resumen del caso junto a problemas detectados y acciones sugeridas." width="1200" height="767" loading="lazy"></div><figcaption><strong>3. Iteración 2.</strong> Los problemas y las acciones sugeridas quedan juntos, al lado del caso. Es el concepto que probamos.</figcaption></figure></li>
+    <li><figure><div class="shot"><img src="{{step-shipped}}" alt="Versión lanzada: el plan de ejecución del copiloto junto a los datos del reclamo." width="1200" height="767" loading="lazy"></div><figcaption><strong>4. Lanzado.</strong> El copiloto abre con un plan: qué hacer primero, por qué y qué destraba.</figcaption></figure></li>
+  </ol>
+  <p class="foot detail">El wireframe se recreó para este portafolio.</p>
+</section>
+
 <section class="beat" id="testing" data-nav="Testeo">
-  <p class="kick mono">05 · Testeo</p>
+  <p class="kick mono">07 · Testeo</p>
   <h2>El test mostró que nuestro primer concepto era demasiado tímido.</h2>
   <p class="detail">El research siguió cuando ya había un diseño. Probamos la segunda iteración con 10 ajustadores y 5 supervisores, con un guion y las tareas que más hacen. Las pantallas eran más claras, pero la IA solo hacía la información más fácil de leer. No ahorraba mucho tiempo, así que cambiamos el concepto.</p>
   <figure class="detail">
@@ -142,7 +176,7 @@
 </section>
 
 <section class="beat" id="ai" data-nav="Cómo funciona la IA">
-  <p class="kick mono">06 · Cómo funciona la IA</p>
+  <p class="kick mono">08 · Cómo funciona la IA</p>
   <h2>La IA prepara. Una persona decide.</h2>
   <p class="detail">No elegí ni entrené el modelo. Diseñé cómo se comporta con las personas: qué hace sola, cuándo se detiene y cómo se la puede revisar o corregir.</p>
   <h3 class="detail">Quién actúa en cada paso</h3>
@@ -187,7 +221,7 @@
 </section>
 
 <section class="beat" id="solution" data-nav="Solución">
-  <p class="kick mono">07 · La solución</p>
+  <p class="kick mono">09 · La solución</p>
   <h2>Diseñé tres momentos clave, y cada uno responde a un hallazgo.</h2>
   <div class="gallery">
     <figure>
@@ -212,9 +246,27 @@
   <p class="foot detail">UI adaptada para proteger la confidencialidad del cliente. ✦ Extensión marca una pantalla que diseñé en 2026, después del proyecto, para mostrar un estado que el alcance original no cubría. No se probó con usuarios.</p>
 </section>
 
-<section class="beat" id="before-after" data-nav="Antes y después">
-  <p class="kick mono">08 · Antes y después</p>
-  <h2>La pregunta pasó de “¿cuántos reclamos tengo?” a “¿qué hago ahora y por qué?”</h2>
+<section class="beat" id="results" data-nav="Resultados">
+  <p class="kick mono">10 · Resultados</p>
+  <h2>El tiempo de resolución bajó un 38% y ClaimPro pasó a ser la herramienta estándar.</h2>
+  <div class="vpair">
+    <figure class="viz">
+      <p class="vt">Tiempo de resolución</p><p class="vn"><b>−38%</b></p>
+      <div role="img" aria-label="Tiempo de resolución, indexado. Antes: 100. Después: 62.">
+        <div class="bar"><span>Antes</span><i style="width:100%"></i><b>100</b></div>
+        <div class="bar after"><span>Después</span><i style="width:62%"></i><b>62</b></div>
+      </div>
+      <p class="vc">Antes de ClaimPro = 100. Reporte del cliente, ventana de 3 meses. De semanas a días, algunos en horas.</p>
+    </figure>
+    <figure class="viz">
+      <p class="vt">Adopción</p><p class="vn"><b>90%+</b> de ~500 ajustadores, a los 2 meses</p>
+      <div class="dots crowd" role="img" aria-label="Más del 90 por ciento de unos 500 ajustadores usaba ClaimPro a los dos meses del lanzamiento."><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i></div>
+      <p class="vc">Reporte del cliente. Cada punto son unos 10 ajustadores. El resto seguía en capacitación.</p>
+    </figure>
+  </div>
+  <p>ClaimPro reemplazó a la herramienta anterior y pasó a ser el estándar en toda la empresa.</p>
+  <h3>Qué cambió en el trabajo diario</h3>
+  <p>La pregunta pasó de “¿cuántos reclamos tengo?” a “¿qué hago ahora y por qué?”</p>
   <div class="pair detail">
     <figure>
       <div class="shot"><img src="{{before-dashboard}}" alt="El dashboard original: tres contadores y una tabla simple de reclamos." width="1440" height="870" loading="lazy"></div>
@@ -233,27 +285,6 @@
     <div class="brow" role="row"><b role="rowheader">Cargar un reclamo</b><span role="cell" data-l="Antes">Copiar PDFs a un formulario donde aplica el 10–15%</span><span role="cell" data-l="Con ClaimPro">Revisar un borrador con los campos de ese tipo de reclamo</span></div>
     <div class="brow" role="row"><b role="rowheader">Entender un cambio</b><span role="cell" data-l="Antes">Quién y cuándo</span><span role="cell" data-l="Con ClaimPro">Quién, cuándo y por qué</span></div>
   </div>
-</section>
-
-<section class="beat" id="results" data-nav="Resultados">
-  <p class="kick mono">09 · Resultados</p>
-  <h2>El tiempo de resolución bajó un 38% y ClaimPro pasó a ser la herramienta estándar.</h2>
-  <div class="vpair">
-    <figure class="viz">
-      <p class="vt">Tiempo de resolución</p><p class="vn"><b>−38%</b></p>
-      <div role="img" aria-label="Tiempo de resolución, indexado. Antes: 100. Después: 62.">
-        <div class="bar"><span>Antes</span><i style="width:100%"></i><b>100</b></div>
-        <div class="bar after"><span>Después</span><i style="width:62%"></i><b>62</b></div>
-      </div>
-      <p class="vc">Antes de ClaimPro = 100. Reporte del cliente, ventana de 3 meses. De semanas a días, algunos en horas.</p>
-    </figure>
-    <figure class="viz">
-      <p class="vt">Adopción</p><p class="vn"><b>90%+</b> de ~500 ajustadores, a los 2 meses</p>
-      <div class="dots crowd" role="img" aria-label="Más del 90 por ciento de unos 500 ajustadores usaba ClaimPro a los dos meses del lanzamiento."><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i></div>
-      <p class="vc">Reporte del cliente. Cada punto son unos 10 ajustadores. El resto seguía en capacitación.</p>
-    </figure>
-  </div>
-  <p>ClaimPro reemplazó a la herramienta anterior y pasó a ser el estándar en toda la empresa.</p>
   <div class="limits detail">
     <h3>Cómo leer estos números</h3>
     <p>Mi trabajo terminó con el lanzamiento y el cliente compartió estos resultados después. ClaimPro salió para todos a la vez, sin piloto ni grupo de control, así que otros cambios pueden haber influido en la baja del tiempo de resolución.</p>
@@ -261,7 +292,7 @@
 </section>
 
 <section class="beat" id="learnings" data-nav="Aprendizajes">
-  <p class="kick mono">10 · Qué aprendí</p>
+  <p class="kick mono">11 · Qué aprendí</p>
   <h2>Aprendí que el research también define lo que la IA no debe hacer.</h2>
   <div class="shifts detail">
     <div><b>Primero haría un piloto con un equipo</b><span>Una línea de base antes del lanzamiento mostraría cuánto del cambio vino del diseño.</span></div>

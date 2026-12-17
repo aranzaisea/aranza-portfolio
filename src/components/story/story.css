@@ -235,3 +235,13 @@ html[data-depth=skim] .story .detail { display: none !important; }
 @media (max-width: 760px) { .storynav .prow .dots i { width: 10px; height: 10px; } }
 .storynav .story h2 { max-width: 32ch; }
 .storynav .story h1 em { color: var(--ai); }
+
+.storynav .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.storynav .lanes > div { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--panel); display: grid; gap: 2px; align-content: start; }
+.storynav .lanes .ai { background: var(--ai-soft); border-color: color-mix(in srgb, var(--ai) 30%, transparent); } .storynav .lanes .hu { background: var(--human-soft); border-color: color-mix(in srgb, var(--human) 30%, transparent); }
+.storynav .lanes b { font-size: 19px; font-weight: 600; } .storynav .lanes .ai b { color: var(--ai); } .storynav .lanes .hu b { color: var(--human); }
+.storynav .lanes em { font-style: normal; font-size: 15px; color: var(--ink-2); }
+.storynav .lanes ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; } .storynav .lanes li { border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); padding-top: 8px; }
+.storynav .evo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+.storynav .story .beat p a { color: var(--ai); text-underline-offset: 3px; }
+@media (max-width: 760px) { .storynav .lanes, .storynav .evo { grid-template-columns: minmax(0, 1fr); } }

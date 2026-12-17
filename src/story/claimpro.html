@@ -37,7 +37,13 @@
     <div class="shot"><img src="{{before-form}}" alt="The original claim screen: one long form with many empty fields and no guidance about what is missing." width="1440" height="920" loading="lazy"></div>
     <figcaption>The original tool, anonymised. One long form for every claim type, with nothing pointing to what was missing.</figcaption>
   </figure>
-  <p class="detail"><strong>The client wanted AI in this workflow.</strong> Before deciding what the AI should do, I needed to know where the time was really going.</p>
+  <h3 class="detail">What we started with</h3>
+  <div class="shifts detail">
+    <div><b>A goal</b><span>The client wanted AI in this workflow from day one.</span></div>
+    <div><b>An old tool</b><span>About 500 adjusters depended on it every day.</span></div>
+    <div><b>Six months</b><span>One contract to get from research to launch.</span></div>
+  </div>
+  <p class="detail">What we didn’t have was a clear answer to where the time was going. That is what I set out to learn.</p>
 </section>
 
 <section class="beat" id="research" data-nav="Research">
@@ -101,8 +107,23 @@
   </div>
 </section>
 
+<section class="beat" id="why-ai" data-nav="Why AI">
+  <p class="kick mono">04 · Why AI</p>
+  <h2>We used AI only where the work needed it.</h2>
+  <p class="detail">The client wanted AI. The research told us where it made sense, and where a simple rule or a person was the better choice.</p>
+  <div class="lanes">
+    <div class="ai"><b>AI</b><em>To read and prepare</em><ul><li>Read PDFs, photos and reports that don’t share a structure</li><li>Rank the queue and explain the order</li><li>Point out what is blocking a claim</li></ul></div>
+    <div class="ru"><b>A fixed rule</b><em>When there is one right answer</em><ul><li>Check an amount against the policy limit</li><li>Send anything below the threshold to a person</li></ul></div>
+    <div class="hu"><b>A person</b><em>When the decision affects someone</em><ul><li>Approve or deny a claim</li><li>Release a payment</li><li>Choose when two sources disagree</li></ul></div>
+  </div>
+  <div class="detail">
+    <h3>Why not just a better dashboard?</h3>
+    <p>We designed one, and tested it. It made the information clearer, but adjusters still had to find the problem themselves. That is why ClaimPro became a copilot. <a href="#testing">See the test</a></p>
+  </div>
+</section>
+
 <section class="beat" id="strategy" data-nav="Strategy">
-  <p class="kick mono">04 · Strategy</p>
+  <p class="kick mono">05 · Strategy</p>
   <h2>We chose the scope by trust, not by number of features.</h2>
   <p class="detail">The client wanted more complex AI in the first release, such as bulk actions across many claims. The research pointed elsewhere, and we had a six-month contract. So I ranked the findings by impact and effort, aligned the PM and BA, and we took a phased plan to the client together.</p>
   <div class="choice detail">
@@ -125,8 +146,21 @@
   </div>
 </section>
 
+<section class="beat" id="design" data-nav="Design process">
+  <p class="kick mono">06 · Design process</p>
+  <h2>I went from findings to a product in four steps.</h2>
+  <p class="detail">Here is the same screen, the claim detail, at each step. I reviewed the designs with the team, refined the details with developers and showed progress to the client in demos.</p>
+  <ol class="evo detail">
+    <li><figure><div class="shot"><img src="{{step-wireframe}}" alt="Wireframe of the claim detail with yellow notes asking when it can be sent, who validates each step and what the AI flags." width="1200" height="767" loading="lazy"></div><figcaption><strong>1. Wireframe.</strong> I put the status, the documents and the AI’s findings on one screen. The yellow notes mark the open questions: who validates each step, and where does the AI’s answer come from?</figcaption></figure></li>
+    <li><figure><div class="shot"><img src="{{step-iteration1}}" alt="First iteration: claim detail with AI checks, confidence values and links to view the reasoning." width="1200" height="767" loading="lazy"></div><figcaption><strong>2. Iteration 1.</strong> The AI checks each step, and every check links to its reasoning.</figcaption></figure></li>
+    <li><figure><div class="shot"><img src="{{step-iteration2}}" alt="Second iteration: case summary next to detected issues and suggested actions." width="1200" height="767" loading="lazy"></div><figcaption><strong>3. Iteration 2.</strong> Issues and suggested actions move together, next to the case. This is the concept we tested.</figcaption></figure></li>
+    <li><figure><div class="shot"><img src="{{step-shipped}}" alt="Shipped version: the copilot’s execution plan beside the claim details." width="1200" height="767" loading="lazy"></div><figcaption><strong>4. Shipped.</strong> The copilot opens with a plan: what to do first, why, and what it unlocks.</figcaption></figure></li>
+  </ol>
+  <p class="foot detail">The wireframe was recreated for this portfolio.</p>
+</section>
+
 <section class="beat" id="testing" data-nav="Testing">
-  <p class="kick mono">05 · Testing</p>
+  <p class="kick mono">07 · Testing</p>
   <h2>Testing showed that our first concept was too timid.</h2>
   <p class="detail">Research continued once we had a design. We tested the second iteration with 10 adjusters and 5 supervisors, using a script and the tasks they do most. The screens were clearer, but the AI only made information easier to read. It didn’t save much time, so we changed the concept.</p>
   <figure class="detail">
@@ -142,7 +176,7 @@
 </section>
 
 <section class="beat" id="ai" data-nav="How the AI works">
-  <p class="kick mono">06 · How the AI works</p>
+  <p class="kick mono">08 · How the AI works</p>
   <h2>The AI prepares. A person decides.</h2>
   <p class="detail">I didn’t choose or train the model. I designed how it behaves with people: what it does alone, when it stops, and how anyone can check or correct it.</p>
   <h3 class="detail">Who acts at each step</h3>
@@ -187,7 +221,7 @@
 </section>
 
 <section class="beat" id="solution" data-nav="Solution">
-  <p class="kick mono">07 · The solution</p>
+  <p class="kick mono">09 · The solution</p>
   <h2>I designed three key moments, and each one answers a finding.</h2>
   <div class="gallery">
     <figure>
@@ -212,9 +246,27 @@
   <p class="foot detail">UI adapted to protect the client’s confidentiality. ✦ Extension marks a screen I designed in 2026, after the project, to show a state the original scope didn’t cover. It has not been tested with users.</p>
 </section>
 
-<section class="beat" id="before-after" data-nav="Before and after">
-  <p class="kick mono">08 · Before and after</p>
-  <h2>The question changed from “how many claims do I have?” to “what do I do now, and why?”</h2>
+<section class="beat" id="results" data-nav="Results">
+  <p class="kick mono">10 · Results</p>
+  <h2>Resolution time dropped 38%, and ClaimPro became the standard tool.</h2>
+  <div class="vpair">
+    <figure class="viz">
+      <p class="vt">Claim resolution time</p><p class="vn"><b>−38%</b></p>
+      <div role="img" aria-label="Claim resolution time, indexed. Before: 100. After: 62.">
+        <div class="bar"><span>Before</span><i style="width:100%"></i><b>100</b></div>
+        <div class="bar after"><span>After</span><i style="width:62%"></i><b>62</b></div>
+      </div>
+      <p class="vc">Before ClaimPro = 100. Client report, 3-month window. Weeks became days, some hours.</p>
+    </figure>
+    <figure class="viz">
+      <p class="vt">Adoption</p><p class="vn"><b>90%+</b> of ~500 adjusters, 2 months in</p>
+      <div class="dots crowd" role="img" aria-label="More than 90 percent of about 500 adjusters used ClaimPro two months after launch."><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i></div>
+      <p class="vc">Client report. Each dot is about 10 adjusters. The rest were still in training.</p>
+    </figure>
+  </div>
+  <p>ClaimPro replaced the previous tool and became the standard across the company.</p>
+  <h3>What changed in the daily work</h3>
+  <p>The question changed from “how many claims do I have?” to “what do I do now, and why?”</p>
   <div class="pair detail">
     <figure>
       <div class="shot"><img src="{{before-dashboard}}" alt="The original dashboard: three counters and a plain table of claims in no particular order." width="1440" height="870" loading="lazy"></div>
@@ -233,27 +285,6 @@
     <div class="brow" role="row"><b role="rowheader">Fill in a claim</b><span role="cell" data-l="Before">Retype PDFs into a form where 10–15% applies</span><span role="cell" data-l="With ClaimPro">Review a draft, with fields for that claim type</span></div>
     <div class="brow" role="row"><b role="rowheader">Understand a change</b><span role="cell" data-l="Before">Who and when</span><span role="cell" data-l="With ClaimPro">Who, when and why</span></div>
   </div>
-</section>
-
-<section class="beat" id="results" data-nav="Results">
-  <p class="kick mono">09 · Results</p>
-  <h2>Resolution time dropped 38%, and ClaimPro became the standard tool.</h2>
-  <div class="vpair">
-    <figure class="viz">
-      <p class="vt">Claim resolution time</p><p class="vn"><b>−38%</b></p>
-      <div role="img" aria-label="Claim resolution time, indexed. Before: 100. After: 62.">
-        <div class="bar"><span>Before</span><i style="width:100%"></i><b>100</b></div>
-        <div class="bar after"><span>After</span><i style="width:62%"></i><b>62</b></div>
-      </div>
-      <p class="vc">Before ClaimPro = 100. Client report, 3-month window. Weeks became days, some hours.</p>
-    </figure>
-    <figure class="viz">
-      <p class="vt">Adoption</p><p class="vn"><b>90%+</b> of ~500 adjusters, 2 months in</p>
-      <div class="dots crowd" role="img" aria-label="More than 90 percent of about 500 adjusters used ClaimPro two months after launch."><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i></div>
-      <p class="vc">Client report. Each dot is about 10 adjusters. The rest were still in training.</p>
-    </figure>
-  </div>
-  <p>ClaimPro replaced the previous tool and became the standard across the company.</p>
   <div class="limits detail">
     <h3>How to read these numbers</h3>
     <p>My work ended at launch, and the client shared these results afterwards. ClaimPro went live for everyone at once, with no pilot or control group, so other changes may have contributed to the drop in resolution time.</p>
@@ -261,7 +292,7 @@
 </section>
 
 <section class="beat" id="learnings" data-nav="Learnings">
-  <p class="kick mono">10 · What I learned</p>
+  <p class="kick mono">11 · What I learned</p>
   <h2>I learned that research also decides what the AI shouldn’t do.</h2>
   <div class="shifts detail">
     <div><b>I’d pilot with one team first</b><span>A baseline before launch would show how much of the change came from the design.</span></div>
