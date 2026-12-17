@@ -195,3 +195,12 @@ html[data-depth=skim] .story .detail { display: none !important; }
 @media (max-width: 1000px) { .storynav .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .storynav .aiflow, .storynav .levels { grid-template-columns: minmax(0, 1fr); } }
 .storynav .story .shifts .tag { font-size: 11px; line-height: 1.5; }
+
+.storynav .path.five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.storynav .story h3 + .path { margin-top: -12px; }
+.storynav .story .mgroup h3 { margin: 0; padding-top: 14px; border-top: 1px solid var(--ink); }
+.storynav .story .beat p.ask { padding: 2px 0 10px; border-bottom: 1px solid var(--line); color: var(--human); }
+.storynav .story .beat p.led { padding-top: 14px; font-size: 15px; } .storynav .led b { font-weight: 600; color: var(--ink); }
+.storynav .shifts a { color: var(--ai); text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 900px) { .storynav .path.five { grid-template-columns: minmax(0, 1fr); } }
+.storynav .path.five + .methods { margin-top: 24px; }

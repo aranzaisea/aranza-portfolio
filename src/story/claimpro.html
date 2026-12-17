@@ -39,27 +39,31 @@
 <section class="beat" id="research" data-nav="Research">
   <p class="kick mono">02 · Research</p>
   <h2>One question led the research: how does a claim really move, and where does it get stuck?</h2>
-  <p class="detail">I spoke to both sides of the work. Adjusters carry a claim day to day; supervisors approve what goes over the policy limit. I ran the interviews in about two weeks and checked what people told me against the tool itself.</p>
+  <p class="detail">I wanted evidence before solutions. First I studied how people really worked, and later I tested whether our ideas helped them.</p>
+  <h3 class="detail">How I ran it</h3>
+  <ol class="path five detail">
+    <li><b>Plan</b><span>Set one thing to learn: where a claim stops, and why.</span></li>
+    <li><b>Recruit</b><span>Both roles, all daily users: about 15 adjusters and 5 supervisors.</span></li>
+    <li><b>Run</b><span>20 interviews in about two weeks, plus live shadowing over Zoom.</span></li>
+    <li><b>Synthesise</b><span>An affinity map, a service blueprint and an impact × effort ranking.</span></li>
+    <li><b>Share</b><span>Four questions the team used to review every screen.</span></li>
+  </ol>
   <div class="methods detail">
     <div class="mgroup">
-      <span class="mono">Explore the problem</span>
-      <div class="method"><b>20 interviews</b><span>About 15 adjusters and 5 supervisors, all daily users of the old tool.</span></div>
-      <div class="method"><b>Remote shadowing</b><span>Adjusters shared their screen on Zoom while they worked.</span></div>
-      <div class="method"><b>Benchmark and desk research</b><span>Other claims platforms and how claims operations work.</span></div>
+      <h3>Generative: understand the problem</h3>
+      <p class="ask">“How do people do this work today?”</p>
+      <div class="method"><b>Interviews</b><span>Both sides of a claim: those who carry it and those who approve it.</span></div>
+      <div class="method"><b>Remote shadowing</b><span>What adjusters actually did, beyond what they told me.</span></div>
+      <div class="method"><b>Benchmark and desk research</b><span>Other claims platforms and how the operation works.</span></div>
+      <p class="led"><b>Led to:</b> five patterns and the central insight.</p>
     </div>
     <div class="mgroup">
-      <span class="mono">Evaluate a design</span>
+      <h3>Evaluative: test the solution</h3>
+      <p class="ask">“Does this solve the problem?”</p>
       <div class="method"><b>Heuristic evaluation</b><span>The old tool, screen by screen, against Nielsen’s heuristics.</span></div>
-      <div class="method"><b>Prototype test</b><span>10 adjusters and 5 supervisors, with their most common daily tasks.</span></div>
+      <div class="method"><b>Prototype test</b><span>10 adjusters and 5 supervisors on their most common tasks.</span></div>
+      <p class="led"><b>Led to:</b> a second source for four patterns, and a new product concept.</p>
     </div>
-  </div>
-  <div class="detail">
-    <h3>From notes to decisions</h3>
-    <ol class="path">
-      <li><b>Affinity map</b><span>Grouped what people repeated</span></li>
-      <li><b>Service blueprint</b><span>Mapped the process as it was</span></li>
-      <li><b>Impact × effort</b><span>Ranked what to solve first</span></li>
-    </ol>
   </div>
   <p class="aside detail">I used Claude to organise anonymised notes and point out recurring patterns. What adjusters actually said decided which ones were real.</p>
 </section>
@@ -76,8 +80,14 @@
     <div class="frow" role="row"><b role="rowheader">Structure that fights the process</b><span role="cell" data-l="Heard">The tool doesn’t guide you at all.</span><span role="cell" data-l="Seen">Forms followed the system’s logic, not the adjuster’s steps.</span></div>
     <div class="frow" role="row"><b role="rowheader">A fragmented system</b><span role="cell" data-l="Heard">From the case to email, then a call, then hunting for a contact.</span><span role="cell" class="none" data-l="Seen">Interviews only</span></div>
   </div>
-  <p class="foot detail">Interview lines are paraphrased from comments that came up repeatedly.</p>
+  <p class="foot detail">I compared what people said with what the tool showed, to see which patterns held up in both. Interview lines are paraphrased from comments that came up repeatedly.</p>
   <p class="detail"><strong>The interviews also set a limit.</strong> Adjusters wanted visibility, guidance and order, and they wanted to stay in control. An AI that fills in a claim wrongly is worse than no AI, because someone has to find the mistake first.</p>
+  <h3 class="detail">Three decisions the research changed</h3>
+  <div class="shifts detail">
+    <div><b>The scope</b><span>Bulk AI actions moved to phase 2, even though the client wanted them first. <a href="#strategy">See the strategy</a></span></div>
+    <div><b>The concept</b><span>A clearer dashboard became a Workspace that tells people what to do next. <a href="#testing">See the test</a></span></div>
+    <div><b>The AI’s role</b><span>It prepares the work and stops when it isn’t sure. People keep the decision. <a href="#ai">See how it works</a></span></div>
+  </div>
 </section>
 
 <section class="beat" id="strategy" data-nav="Strategy">
@@ -107,7 +117,7 @@
 <section class="beat" id="testing" data-nav="Testing">
   <p class="kick mono">05 · Testing</p>
   <h2>The test showed our first concept was too timid.</h2>
-  <p class="detail">We tested the second iteration with 10 adjusters and 5 supervisors, using a script and the tasks they do most. The screens were clearer, but the AI only made information easier to read. It didn’t save much time, so we changed the concept.</p>
+  <p class="detail">Research continued once we had a design. We tested the second iteration with 10 adjusters and 5 supervisors, using a script and the tasks they do most. The screens were clearer, but the AI only made information easier to read. It didn’t save much time, so we changed the concept.</p>
   <figure class="detail">
     <div class="shot"><img src="{{iteration2}}" alt="Iteration 2: a light dashboard listing critical cases near resolution and active claims in tables." width="1440" height="920" loading="lazy"></div>
     <figcaption>The version we tested: a better dashboard, but still a place to look things up.</figcaption>
@@ -229,9 +239,10 @@
 <section class="beat" id="learnings" data-nav="Learnings">
   <p class="kick mono">10 · What I learned</p>
   <h2>In an AI product, the research decides what the AI shouldn’t do.</h2>
-  <div class="shifts two detail">
+  <div class="shifts detail">
     <div><b>I’d pilot with one team first</b><span>A baseline before launch would show how much of the change came from the design.</span></div>
     <div><b>I’d track corrections from day one</b><span>How often adjusters correct the AI, and why, shows where its autonomy can safely grow.</span></div>
+    <div><b>I’d follow the numbers with interviews</b><span>The −38% says what changed. Talking to adjusters after launch would explain why.</span></div>
   </div>
 </section>
 
