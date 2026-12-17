@@ -204,3 +204,31 @@ html[data-depth=skim] .story .detail { display: none !important; }
 .storynav .shifts a { color: var(--ai); text-underline-offset: 3px; white-space: nowrap; }
 @media (max-width: 900px) { .storynav .path.five { grid-template-columns: minmax(0, 1fr); } }
 .storynav .path.five + .methods { margin-top: 24px; }
+
+/* Charts: one unit = one square, dot or percent, so every mark can be counted */
+.storynav .story figure.viz { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; gap: 14px; }
+.storynav .viz.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center; } .storynav .viz.split > div:first-child { display: grid; gap: 10px; }
+.storynav .story .beat p.vt { color: var(--ink); font-weight: 600; }
+.storynav .story .beat p.vn { font-size: 15px; } .storynav .vn b { font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin-right: 4px; }
+.storynav .story .beat p.vc { font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.storynav .story .beat p.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; } .storynav .key span { display: inline-flex; align-items: center; gap: 7px; } .storynav .key i { width: 11px; height: 11px; border-radius: 3px; }
+.storynav .viz i.a { background: var(--ai); } .storynav .viz i.b { background: #A9B2EA; } .storynav .viz i.h { background: var(--human); } .storynav .viz i.z { background: #DCE0E9; } .storynav .viz i.g { background: var(--ok); }
+.storynav .waffle { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; } .storynav .waffle i { aspect-ratio: 1; border-radius: 3px; }
+.storynav .dots { display: flex; flex-wrap: wrap; gap: 6px; } .storynav .dots i { width: 16px; height: 16px; border-radius: 50%; }
+.storynav .dots.crowd { display: grid; grid-template-columns: repeat(10, 16px); justify-content: start; }
+.storynav .prow { display: grid; grid-template-columns: 130px minmax(0, 1fr) 32px; gap: 16px; align-items: center; font-size: 15px; } .storynav .prow b { font-weight: 600; text-align: right; }
+.storynav .trow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: end; font-size: 15px; padding-right: 8px; }
+.storynav .split2 { position: relative; display: flex; gap: 2px; padding-top: 24px; } .storynav .split2 i { height: 20px; } .storynav .split2 i.h { border-radius: 4px 0 0 4px; } .storynav .split2 i.a { border-radius: 0 4px 4px 0; }
+.storynav .split2 b { position: absolute; top: 0; transform: translateX(-50%); font-size: 14px; line-height: 20px; font-weight: 600; }
+.storynav .frow { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr) 110px; gap: 20px; }
+.storynav .evd { font-size: 14px; white-space: nowrap; } .storynav .evd i { display: inline-block; width: 11px; height: 11px; margin-right: 4px; border-radius: 50%; border: 2px solid var(--ai); vertical-align: -1px; } .storynav .evd i.on { background: var(--ai); } .storynav .evd i:last-of-type { margin-right: 8px; }
+.storynav .evd i:not(.on) { border-color: var(--line); }
+.storynav .vpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .storynav .vpair .bar { margin-bottom: 8px; } .storynav .vpair .bar i { height: 22px; }
+@media (max-width: 760px) {
+  .storynav .viz.split, .storynav .vpair, .storynav .frow { grid-template-columns: minmax(0, 1fr); }
+  .storynav .story figure.viz { padding: 18px; } .storynav .viz.split { gap: 18px; }
+  .storynav .waffle { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; } .storynav .waffle i { border-radius: 2px; }
+  .storynav .prow { grid-template-columns: minmax(0, 1fr) 32px; gap: 6px 12px; } .storynav .prow > span { grid-column: 1 / -1; } .storynav .dots i { width: 13px; height: 13px; } .storynav .dots { gap: 4px; }
+  .storynav .trow { grid-template-columns: minmax(0, 1fr); gap: 0; } .storynav .trow > span { margin-bottom: -2px; }
+}
+@media (max-width: 760px) { .storynav .frow { gap: 6px; } .storynav .dots i { width: 11px; height: 11px; } .storynav .dots.crowd { grid-template-columns: repeat(10, 11px); } .storynav .dots { gap: 3px; } }
