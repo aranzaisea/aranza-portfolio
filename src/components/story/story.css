@@ -245,3 +245,9 @@ html[data-depth=skim] .story .detail { display: none !important; }
 .storynav .evo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 .storynav .story .beat p a { color: var(--ai); text-underline-offset: 3px; }
 @media (max-width: 760px) { .storynav .lanes, .storynav .evo { grid-template-columns: minmax(0, 1fr); } }
+
+.storynav .seg { display: grid; gap: 12px; } .storynav .story .seg > p { font-size: 15px; }
+.storynav .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.storynav .vs > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; font-size: 15px; color: var(--ink-2); }
+.storynav .vs > div.hit { background: var(--human-soft); border-color: color-mix(in srgb, var(--human) 35%, transparent); } .storynav .vs b { font-weight: 600; color: var(--ink); }
+.storynav .vpair > div h3 { margin-bottom: 8px; }
