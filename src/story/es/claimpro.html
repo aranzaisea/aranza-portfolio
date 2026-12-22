@@ -133,25 +133,33 @@
 <section class="beat" id="strategy" data-nav="Estrategia">
   <p class="kick mono">05 · Estrategia</p>
   <h2>Elegimos el alcance por confianza, no por cantidad de funciones.</h2>
-  <p class="detail">El cliente quería una IA más compleja en la primera versión, como acciones masivas sobre muchos reclamos. El research apuntaba a otro lado y teníamos un contrato de seis meses. Ordené los hallazgos por impacto y esfuerzo, alineé al PM y al BA, y llevamos juntos al cliente un plan por fases.</p>
-  <div class="choice detail">
-    <div class="col kept">
-      <span class="mono">Fase 1 · Lanzada</span>
+  <p class="detail">El cliente quería primero las acciones masivas. El research apuntaba a otro lado: los ajustadores tenían que confiar en la IA en un reclamo antes de que actuara sobre muchos. Alineé al PM y al BA, y llevamos juntos el plan al cliente.</p>
+  <div class="plan">
+    <div class="now">
+      <div class="ph"><h3>Primero, ganar confianza</h3><small>Fase 1 · Lanzada</small></div>
       <ul>
-        <li><b>Una cola que explica su orden</b>Responde “¿qué atiendo primero?”</li>
-        <li><b>Confianza y fuente en cada campo</b>Responde “¿puedo confiar en lo que completó?”</li>
-        <li><b>Un umbral y niveles de autonomía</b>Responde “¿qué pasa cuando no está segura?”</li>
-        <li><b>Un registro de quién decidió y por qué</b>Responde “¿qué cambió en este reclamo?”</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><div><b>Ordenar la cola de trabajo</b><span>Nada mostraba qué reclamos eran urgentes.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 15l2.3 2.3 4.7-4.8"/></svg><div><b>Mostrar la confianza</b><span>Hay que poder revisar lo que completó la IA y su fuente.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9v6M14 9v6"/><circle cx="12" cy="12" r="10"/></svg><div><b>Preguntar bajo el 85%</b><span>Una respuesta equivocada es peor que ninguna.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div><b>Registrar cada decisión</b><span>El historial viejo nunca decía por qué.</span></div></li>
       </ul>
     </div>
-    <div class="col later">
-      <span class="mono">Fase 2 · Diseñada y documentada</span>
+    <div class="later">
+      <div class="ph"><h3>Después, escalar</h3><small>Fase 2</small></div>
       <ul>
-        <li><b>Acciones masivas con IA</b>Un error de calibración se repetiría en muchos reclamos.</li>
-        <li><b>Detección de patrones en la cartera</b>Útil, con menos impacto en el día del ajustador.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4.5A2 2 0 0 0 14.500 3H5a2 2 0 0 0-2 2v9.500A2 2 0 0 0 4.500 16"/></svg><div><b>Acciones masivas con IA</b><span>Un error se repetiría en muchos reclamos.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Detección de patrones</b><span>Menos impacto en el día del ajustador.</span></div></li>
       </ul>
     </div>
   </div>
+  <h3 class="detail qh">Qué cambió con cada decisión</h3>
+  <ol class="asked detail">
+    <li><h4>“¿Qué atiendo primero?”</h4><dl><div><dt>Antes</dt><dd>Filtrar y ordenar a mano</dd></div><div class="af"><dt>Después</dt><dd>Una lista ordenada, con motivos</dd></div></dl></li>
+    <li><h4>“¿Puedo confiar en lo que completó?”</h4><dl><div><dt>Antes</dt><dd>Copiar PDFs a un formulario</dd></div><div class="af"><dt>Después</dt><dd>Revisar solo los campos dudosos</dd></div></dl></li>
+    <li><h4>“¿Qué pasa cuando no está segura?”</h4><dl><div><dt>Antes</dt><dd>Al principio, en el test revisaban todo</dd></div><div class="af"><dt>Después</dt><dd>Pregunta. 4 de 5 se sentían cómodos confiando en ella</dd></div></dl></li>
+    <li><h4>“¿Qué cambió en este reclamo?”</h4><dl><div><dt>Antes</dt><dd>Ver quién y cuándo</dd></div><div class="af"><dt>Después</dt><dd>Ver quién, cuándo y por qué</dd></div></dl></li>
+  </ol>
+  <p class="detail">En conjunto, después del lanzamiento: <strong>38% menos</strong> tiempo de resolución y <strong>90%+</strong> de adopción en 2 meses.</p>
 </section>
 
 <section class="beat" id="design" data-nav="Proceso de diseño">

@@ -251,3 +251,26 @@ html[data-depth=skim] .story .detail { display: none !important; }
 .storynav .vs > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; font-size: 15px; color: var(--ink-2); }
 .storynav .vs > div.hit { background: var(--human-soft); border-color: color-mix(in srgb, var(--human) 35%, transparent); } .storynav .vs b { font-weight: 600; color: var(--ink); }
 .storynav .vpair > div h3 { margin-bottom: 8px; }
+
+/* Strategy: the phased plan with a reason per decision, then what each decision changed */
+.storynav .plan { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.storynav .plan > div { padding: 30px 32px 34px; } .storynav .plan > .later { background: #F9FAFC; border-left: 1px solid var(--line); }
+.storynav .plan .ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding-bottom: 16px; margin-bottom: 26px; border-bottom: 2px solid var(--ai); } .storynav .plan .later .ph { border-bottom: 2px dotted #A3ABBC; }
+.storynav .story .plan h3 { margin: 0; font-size: 19px; white-space: nowrap; } .storynav .plan small { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+.storynav .plan ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 32px; } .storynav .plan .later ul { grid-template-columns: minmax(0, 1fr); }
+.storynav .plan li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; }
+.storynav .plan svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--ai); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .storynav .plan .later svg { stroke: #7C859A; }
+.storynav .plan b { display: block; font-size: 17px; line-height: 1.4; font-weight: 600; } .storynav .plan span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.5; color: var(--ink-3); text-wrap: balance; }
+.storynav .story h3.qh { margin: 40px 0 4px; }
+.storynav .asked { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 36px; }
+.storynav .asked li { display: grid; align-content: start; }
+.storynav .asked h4 { margin: 0 0 24px; font-size: 19px; line-height: 1.35; letter-spacing: -0.01em; font-weight: 600; text-wrap: balance; }
+.storynav .asked dl { margin: 0; display: grid; } .storynav .asked dl > div { position: relative; padding: 0 0 26px 26px; } .storynav .asked dl > .af { padding-bottom: 0; }
+.storynav .asked dl > div::before { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #A3ABBC; } .storynav .asked dl > .af::before { background: var(--ai); border-color: var(--ai); }
+.storynav .asked dl > div:not(.af)::after { content: ""; position: absolute; left: 5px; top: 22px; bottom: 0; border-left: 2px solid #CDD2DE; }
+.storynav .asked dt { font-size: 14px; line-height: 1.6; color: var(--ink-3); } .storynav .asked dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink-3); text-wrap: balance; }
+.storynav .asked .af dt { color: var(--ai); } .storynav .asked .af dd { color: var(--ink); font-weight: 500; }
+@media (min-width: 1001px) { @supports (grid-template-rows: subgrid) { .storynav .asked { grid-template-rows: repeat(3, auto); } .storynav .asked li { grid-row: span 3; grid-template-rows: subgrid; } .storynav .asked dl { grid-row: span 2; grid-template-rows: subgrid; } } }
+@media (max-width: 1000px) { .storynav .asked { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (max-width: 760px) { .storynav .plan, .storynav .plan ul { grid-template-columns: minmax(0, 1fr); } .storynav .plan > div { padding: 24px 20px; } .storynav .plan > .later { border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 560px) { .storynav .asked { grid-template-columns: minmax(0, 1fr); row-gap: 36px; } .storynav .asked h4 { margin-bottom: 16px; } }

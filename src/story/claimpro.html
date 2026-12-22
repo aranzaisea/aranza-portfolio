@@ -133,25 +133,33 @@
 <section class="beat" id="strategy" data-nav="Strategy">
   <p class="kick mono">05 · Strategy</p>
   <h2>We chose the scope by trust, not by number of features.</h2>
-  <p class="detail">Agreeing on scope took many conversations. Nobody knew yet how far the AI could go technically, or what it would cost to build. The client wanted more in the first release, such as bulk actions across many claims, and we had a six-month contract. The research gave us a rule: the AI first had to earn trust on basic tasks, and on complex ones it could help, but always by asking. I ranked the findings by impact and effort, aligned the PM and BA, and we took a phased plan to the client together.</p>
-  <div class="choice detail">
-    <div class="col kept">
-      <span class="mono">Phase 1 · Shipped</span>
+  <p class="detail">The client wanted bulk actions first. The research pointed the other way: adjusters had to trust the AI on one claim before it could act on many. I aligned the PM and BA, and we took the plan to the client together.</p>
+  <div class="plan">
+    <div class="now">
+      <div class="ph"><h3>First, earn trust</h3><small>Phase 1 · Shipped</small></div>
       <ul>
-        <li><b>A queue that explains its order</b>Answers “what do I work on first?”</li>
-        <li><b>Confidence and source on every field</b>Answers “can I trust what it filled in?”</li>
-        <li><b>A threshold and levels of autonomy</b>Answers “what happens when it isn’t sure?”</li>
-        <li><b>A record of who decided, and why</b>Answers “what changed on this claim?”</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><div><b>Rank the work queue</b><span>Nothing showed which claims were urgent.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 15l2.3 2.3 4.7-4.8"/></svg><div><b>Show confidence</b><span>People need to check what the AI filled in, and its source.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9v6M14 9v6"/><circle cx="12" cy="12" r="10"/></svg><div><b>Stop and ask below 85%</b><span>A wrong answer is worse than no answer.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div><b>Log every decision</b><span>The old history never said why.</span></div></li>
       </ul>
     </div>
-    <div class="col later">
-      <span class="mono">Phase 2 · Designed and documented</span>
+    <div class="later">
+      <div class="ph"><h3>Then, scale</h3><small>Phase 2</small></div>
       <ul>
-        <li><b>Bulk AI actions</b>One calibration error would repeat across many claims.</li>
-        <li><b>Pattern detection across the portfolio</b>Useful, with less impact on an adjuster’s day.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4.5A2 2 0 0 0 14.500 3H5a2 2 0 0 0-2 2v9.500A2 2 0 0 0 4.500 16"/></svg><div><b>Bulk AI actions</b><span>One error would repeat across many claims.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Pattern detection</b><span>Less impact on an adjuster’s day.</span></div></li>
       </ul>
     </div>
   </div>
+  <h3 class="detail qh">What each decision changed</h3>
+  <ol class="asked detail">
+    <li><h4>“What do I work on first?”</h4><dl><div><dt>Before</dt><dd>Filter and sort by hand</dd></div><div class="af"><dt>After</dt><dd>A ranked list, with reasons</dd></div></dl></li>
+    <li><h4>“Can I trust what it filled in?”</h4><dl><div><dt>Before</dt><dd>Retype PDFs into a form</dd></div><div class="af"><dt>After</dt><dd>Check only the doubtful fields</dd></div></dl></li>
+    <li><h4>“What happens when it isn’t sure?”</h4><dl><div><dt>Before</dt><dd>At first, testers checked everything</dd></div><div class="af"><dt>After</dt><dd>It asks. 4 of 5 felt comfortable relying on it</dd></div></dl></li>
+    <li><h4>“What changed on this claim?”</h4><dl><div><dt>Before</dt><dd>See who and when</dd></div><div class="af"><dt>After</dt><dd>See who, when and why</dd></div></dl></li>
+  </ol>
+  <p class="detail">Together, after launch: <strong>38% less</strong> claim resolution time and <strong>90%+</strong> adoption in 2 months.</p>
 </section>
 
 <section class="beat" id="design" data-nav="Design process">
